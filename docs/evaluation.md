@@ -21,8 +21,9 @@ Four gold files test the translator. `gold/README.md` describes their columns an
 ## What each set measures
 
 - `books.tsv` is a development set. The rules come from the same books, so its score measures how well the rules cover the books, not how well they translate unseen text.
-- `convention_text.tsv` is the best test of running text. The rules were not written from it, but it is short.
+- `convention_text.tsv` is the best test of running text. The rules were not written from it, but it is short. Its Barranquenho is the authors' own rendering of a Portuguese original, a municipal description of the Igreja Matriz. Its first score was chrF2 92.1, before the fixes it prompted (Roman numerals, hyphenated compounds, *tamén*).
 - The two external sets are the only text the rules were not built from. Most of it predates the 2025 norm, and its Portuguese is often a free gloss. The respelled set changes only the spelling, so the difference between the two sets shows how much of the error is spelling.
+- `external_respelled.tsv` keeps each speaker's words and grammar and changes only the spelling, following the Convenção. An independent review checked every row against the Convenção and the Gramática (`gold/external_respelled_review.tsv`). The respelling follows the same norm as the rules, so its scores are higher than those of `external.tsv`. Only the differences in words and grammar are evidence that the respelling did not create.
 
 A full test needs everyday Portuguese sentences that native speakers translate into the 2025 spelling. No such set exists yet.
 
@@ -55,4 +56,4 @@ uv run --with pytest --with sacrebleu --with-editable . python -m pytest -q
 ```
 
 ---
-[← Constructions](constructions.md) · [Home](index.md) · [Contributing →](contributing.md)
+[← Constructions](constructions.md) · [Home](index.md) · [Limits →](limits.md)

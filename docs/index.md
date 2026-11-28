@@ -11,6 +11,20 @@ The output follows the spelling and grammar rules of the two books. It is not a 
 | [How it works](how-it-works.md) | the order of the passes and the spelling rules of `word` |
 | [Constructions](constructions.md) | the sentence-level rules: pronouns, periphrases, *gostar*, *faz*, the compound perfect, gender |
 | [Evaluation](evaluation.md) | the gold sets, the scores and the commands that produce them |
+| [Limits](limits.md) | where the rules can give a wrong form, and why |
 | [Contributing](contributing.md) | how to add or change a rule with its citation and its test |
 
-Two reference files sit beside these pages. `rules/README.md` explains the citation ledger and lists the rules that come from Portuguese grammar, not from the books. `gold/README.md` describes each gold set and how it was built. The limits of the rules are listed in the main `README.md`.
+Two reference files sit beside these pages. `rules/README.md` explains the citation ledger and lists the rules that come from Portuguese grammar, not from the books. `gold/README.md` describes each gold set and how it was built. Each rule in the code names the section it comes from, and `rules/citations.tsv` quotes that section with its page.
+
+## Barranquenho
+
+[Barranquenho](https://en.wikipedia.org/wiki/Barranquenho) is the language of Barrancos, a municipality of about 1,500 people on the Portuguese border with Spain. It has a Portuguese base with Andalusian and Extremaduran Spanish features. Portugal recognised it as cultural heritage in 2021, and its first orthographic convention, grammar and dictionary appeared in 2025.
+
+## Sources
+
+- Gonçalves, M. F., Navas, M. V. and Correia, V. M. D. (2025). *Convenção Ortográfica do Barranquenho*. Évora: Universidade de Évora. ISBN 978-972-778-463-9.
+- Gonçalves, M. F., Navas, M. V. and Correia, V. M. D. (2025). *Gramática Básica de Barranquenho*. Évora: Universidade de Évora. ISBN 978-972-778-464-6.
+
+## Licence
+
+The code is Apache-2.0. The gold rows quote short examples from the two books and cite them by page. The rights to those texts stay with their authors.

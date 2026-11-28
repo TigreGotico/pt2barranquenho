@@ -2,6 +2,28 @@
 
 `translate` runs in three stages. First, passes over the Portuguese text rewrite the constructions that span several words. Then a loop converts each word, looking at its neighbours. Last, a pass elides the pronouns before a vowel. All the code is in `pt2barranquenho/__init__.py`. Each rule carries a comment that names its book section, such as `Convenção 2.1` or `Gramática III 1.2.5.4`.
 
+## Summary of the rules
+
+| Area | Portuguese | Barranquenho |
+| --- | --- | --- |
+| Spelling | `v`, initial `h` | `b`, dropped: *viva* > *biba*, *homem* > *omen* |
+| Final vowels | unstressed `-o`, `-e` | `-u`, `-i`: *tempo* > *tempu*, *sempre* > *sempri* |
+| Sibilants | `s`, `z`, `x` before a consonant | `h`: *Lisboa* > *Lihboa*, *texto* > *tehtu* |
+| Final `-s` | on determiners and monosyllables | `h`: *os* > *uh*, *três* > *trêh* |
+| Final `-s` | on nouns, adjectives and verbs | dropped: *os meninos* > *uh meninu* |
+| Final `-l`, `-r`, `-z` | after the stressed vowel | dropped, vowel accented: *azul* > *azú*, *fazer* > *fazê* |
+| Diphthongs | `ei`, `ou`, `-ão`, `-ães`, `-ões` | `ê`/`e`, `ô`/`o`, `-ãu`, `-ãi`, `-õi` |
+| Verbs | `-ava`, `-avam`, `-amos`, `-ámos` | `-aba`, `-abon`, `-emu`, `-amu` |
+| Pronouns | enclitic after a hyphen | before the verb, except after an infinitive: *casei-me* > *me casê*, *fazê-lo* > *fazê-lu*; elided before a vowel |
+| Periphrases | *estar a* + infinitive; *ir* + infinitive | gerund; *í a* + infinitive |
+| Pseudo-reflexives | *casar*, *cair*, *morrer*, *sair*, *dormir*, *ir* | take a pronoun of the same person: *já morreu* > *já se morreu*, *casei* > *me casê* |
+| Conjunction *se* | *se* that is not an object pronoun | *si*: *como se fosse* > *comu si fossi* |
+| Possessives | before a noun; tonic | *mê*, *tê*, *sê*; *meu*, *teu*, *seu*: *os meus também* > *uh meu tamén* |
+| [kw], [gw] before *e*, *i* | *cinquenta*, *aguentar* | *cincuenta*, *agüentá* |
+| Closed classes | articles, contractions, pronouns, possessives, demonstratives, indefinites, interrogatives, numerals | the tables of the Gramática |
+| Noun gender | nouns whose gender follows Spanish | the article or demonstrative takes the other gender, singular and plural: *as laranjeiras* > *uh laranjêru*, *nos seixos* > *nah china* |
+| Words | 13 nouns the books print in place of the Portuguese word, each also in the 2025 dictionary | *cócegas* > *cohquilha*, *javali* > *jabardu*, *pessegueiro* > *melacatonêru* |
+
 ## Stage 1: passes over the Portuguese text
 
 The passes run in this order, and each one works on Portuguese, before any spelling changes:
