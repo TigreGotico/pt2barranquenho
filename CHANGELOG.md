@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a5](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a5) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a4...0.1.1a5)
+
+**Merged pull requests:**
+
+- ci: add the informational docs standard check [\#13](https://github.com/TigreGotico/pt2barranquenho/pull/13) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a4](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a4) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a3...0.1.1a4)
