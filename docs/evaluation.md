@@ -28,7 +28,7 @@ Four gold files test the translator. `gold/README.md` describes their columns an
 ## What each set measures
 
 - `books.tsv` is a development set. The rules come from the same books, so its score measures how well the rules cover the books, not how well they translate unseen text.
-- `convention_text.tsv` is the best test of running text. The rules were not written from it, but it is short. Its Barranquenho is the authors' own rendering of a Portuguese original. The Portuguese is a municipal description of the Igreja Matriz.
+- `convention_text.tsv` is the best test of running text. The rules were not written from it, but three rule fixes came from its errors: Roman numerals, hyphenated compounds and *tamén*. It is also short. Its Barranquenho is the authors' own rendering of a Portuguese original. The Portuguese is a municipal description of the Igreja Matriz.
 - The two external sets are the only text the rules were not built from. Most of it predates the 2025 norm, and its Portuguese is often a free gloss. The respelled set keeps each speaker's words and grammar and changes only the spelling, following the Convenção. The difference between the two sets shows how much of the error is spelling.
 - An independent review checked every row of the respelled set against the Convenção and the Gramática (`gold/external_respelled_review.tsv`). The respelling follows the same norm as the rules, so its scores are higher than those of `external.tsv`. Only the differences in words and grammar are evidence that the respelling did not create.
 
