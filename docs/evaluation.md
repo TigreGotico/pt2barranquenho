@@ -1,4 +1,11 @@
 # Evaluation
+<!-- agent-hint
+covers: the gold sets, the scores and the commands that produce them
+source: benchmarks/results.json; scripts/evaluate.py; scripts/benchmark.py
+generated: no
+verify: python3 -c "import json; r=json.load(open('benchmarks/results.json')); assert r['books']['all']['rules_chrf2']==85.1323"
+see: limits.md
+-->
 
 Four gold files test the translator. `gold/README.md` describes their columns and how each was built.
 
@@ -21,8 +28,9 @@ Four gold files test the translator. `gold/README.md` describes their columns an
 ## What each set measures
 
 - `books.tsv` is a development set. The rules come from the same books, so its score measures how well the rules cover the books, not how well they translate unseen text.
-- `convention_text.tsv` is the best test of running text. The rules were not written from it, but it is short.
-- The two external sets are the only text the rules were not built from. Most of it predates the 2025 norm, and its Portuguese is often a free gloss. The respelled set changes only the spelling, so the difference between the two sets shows how much of the error is spelling.
+- `convention_text.tsv` is the best test of running text. The rules were not written from it, but it is short. Its Barranquenho is the authors' own rendering of a Portuguese original. The Portuguese is a municipal description of the Igreja Matriz.
+- The two external sets are the only text the rules were not built from. Most of it predates the 2025 norm, and its Portuguese is often a free gloss. The respelled set keeps each speaker's words and grammar and changes only the spelling, following the Convenção. The difference between the two sets shows how much of the error is spelling.
+- An independent review checked every row of the respelled set against the Convenção and the Gramática (`gold/external_respelled_review.tsv`). The respelling follows the same norm as the rules, so its scores are higher than those of `external.tsv`. Only the differences in words and grammar are evidence that the respelling did not create.
 
 A full test needs everyday Portuguese sentences that native speakers translate into the 2025 spelling. No such set exists yet.
 
@@ -41,13 +49,15 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 
 ## Tests
 
-`tests/` holds four suites:
+`tests/` holds six files:
 
 | File | What it checks |
 | --- | --- |
 | `test_citations.py` | each example pair in `rules/citations.tsv` translates as printed, and the code and the ledger cite the same sections |
 | `test_paradigms.py` | every person of the seven verb tables of the Gramática (*amá*, *comê*, *partí*, *sê*, *ehtá*, *abê*, *tê*), except where the books disagree |
 | `test_closed_classes.py` | the 118 forms of the pronoun, possessive, demonstrative, relative, indefinite and numeral tables |
+| `test_grammar_tables.py` | the paradigms and closed-class tables printed in the Gramática, table by table |
+| `test_gold.py` | every gold row listed in `gold/passing.txt` keeps translating to its reference or an alternative |
 | `test_sentences.py` | ordinary sentences, one rule or one condition each |
 
 ```bash
@@ -55,4 +65,4 @@ uv run --with pytest --with sacrebleu --with-editable . python -m pytest -q
 ```
 
 ---
-[← Constructions](constructions.md) · [Home](index.md) · [Contributing →](contributing.md)
+[← Constructions](constructions.md) · [Home](index.md) · [Limits →](limits.md)
