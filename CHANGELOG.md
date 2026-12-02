@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a7](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a7) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a6...0.1.1a7)
+
+**Merged pull requests:**
+
+- docs: complete pages, index, navigation and agent hints [\#17](https://github.com/TigreGotico/pt2barranquenho/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a6](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a6) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a5...0.1.1a6)
