@@ -1,4 +1,11 @@
 # Quickstart
+<!-- agent-hint
+covers: how to install the package and call it from the shell and from Python
+source: pt2barranquenho/__init__.py:translate
+generated: no
+verify: python3 -c "from pt2barranquenho import translate as t; assert t('Os meus tios compraram pão.')=='Uh mê tiu compraron pãu.'; assert t('Eu sou {name}')=='Eu sô {name}'"
+see: api.md
+-->
 
 ## Install
 

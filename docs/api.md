@@ -1,4 +1,11 @@
 # API
+<!-- agent-hint
+covers: what translate and word accept, return and leave unchanged
+source: pt2barranquenho/__init__.py:translate, word
+generated: no
+verify: python3 -c "from pt2barranquenho import translate as t, word as w; assert t('Estou a ver-te')=='Te tô bendu'; assert w('cantavam')=='cantabon'"
+see: how-it-works.md
+-->
 
 The package exports two functions and one command.
 

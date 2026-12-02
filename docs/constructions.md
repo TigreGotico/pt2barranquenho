@@ -1,4 +1,11 @@
 # Constructions
+<!-- agent-hint
+covers: the sentence-level rules and their conditions
+source: pt2barranquenho/__init__.py:translate; tests/test_sentences.py
+generated: no
+verify: python3 -c "from pt2barranquenho import translate as t; assert t('Quero fazê-lo')=='Queru fazê-lu'"
+see: evaluation.md
+-->
 
 These rules change more than the spelling of one word. Each one cites the book section that prints it. Where the books give only examples, the code adds conditions from Portuguese grammar so that ordinary sentences keep their meaning. `tests/test_sentences.py` holds a test for each condition below.
 
