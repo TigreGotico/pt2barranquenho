@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a6](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a6) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a5...0.1.1a6)
+
+**Merged pull requests:**
+
+- refactor: remove redirect helpers, defensive layers and narration [\#16](https://github.com/TigreGotico/pt2barranquenho/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a5](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a5) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a4...0.1.1a5)
