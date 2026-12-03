@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.2a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a7...0.1.2a1)
+
+**Merged pull requests:**
+
+- fix: pass URLs, e-mail addresses and slot-like tokens through unchanged [\#20](https://github.com/TigreGotico/pt2barranquenho/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a7](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a7) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a6...0.1.1a7)
