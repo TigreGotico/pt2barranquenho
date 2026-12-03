@@ -424,10 +424,25 @@ def climb(aux: str, verb: str, pronoun: str) -> str:
     return f"{pronoun} {aux} {verb}"
 
 
+# URLs, e-mail addresses and slot-like tokens (vinte_e_um) stay as they are.
+PROTECTED = re.compile(r"(https?://\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\w+(?:_\w+)+)")
+
+
 def translate(text: str) -> str:
     """Translate pt-PT text to Barranquenho, one sentence or line at a time. Spacing and punctuation are kept."""
     if "\n" in text:
         return "\n".join(translate(line) for line in text.split("\n"))
+    protected = PROTECTED.findall(text)
+    if protected:
+        # A number passes through the rules unchanged and keeps the context of the words around it.
+        base = 900000000
+        while str(base) in text:
+            base += 1000
+        masked = iter(range(base, base + len(protected)))
+        out = translate(PROTECTED.sub(lambda m: str(next(masked)), text))
+        for n, original in enumerate(protected):
+            out = out.replace(str(base + n), original)
+        return out
     if text.isupper():
         return translate(text.lower()).upper()
     # de que ... gostava: the relative clause speaks of someone else, so the ambiguous form takes lhe.
