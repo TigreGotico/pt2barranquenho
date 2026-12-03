@@ -432,9 +432,17 @@ def translate(text: str) -> str:
     """Translate pt-PT text to Barranquenho, one sentence or line at a time. Spacing and punctuation are kept."""
     if "\n" in text:
         return "\n".join(translate(line) for line in text.split("\n"))
-    pieces = PROTECTED.split(text)
-    if len(pieces) > 1:
-        return "".join(piece if i % 2 else translate(piece) for i, piece in enumerate(pieces))
+    protected = PROTECTED.findall(text)
+    if protected:
+        # A number passes through the rules unchanged and keeps the context of the words around it.
+        base = 900000000
+        while str(base) in text:
+            base += 1000
+        masked = iter(range(base, base + len(protected)))
+        out = translate(PROTECTED.sub(lambda m: str(next(masked)), text))
+        for n, original in enumerate(protected):
+            out = out.replace(str(base + n), original)
+        return out
     if text.isupper():
         return translate(text.lower()).upper()
     # de que ... gostava: the relative clause speaks of someone else, so the ambiguous form takes lhe.

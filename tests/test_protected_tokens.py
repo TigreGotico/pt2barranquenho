@@ -26,3 +26,8 @@ def test_url_inside_text_keeps_url_and_translates_the_rest():
 def test_email_inside_text_keeps_address():
     assert translate("Os meus tios escrevem para maria.silva@example.com hoje.") == \
         "Uh mê tiu ehcreben para maria.silva@example.com oji."
+
+
+@pytest.mark.parametrize("token", ["https://example.com/vida", "maria.silva@example.com"])
+def test_token_keeps_the_context_of_the_words_around_it(token):
+    assert translate(f"Escreve para {token} se fores.") == translate("Escreve para Lisboa se fores.").replace("Lihboa", token)
