@@ -59,6 +59,9 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 | `test_grammar_tables.py` | the paradigms and closed-class tables printed in the Gramática, table by table |
 | `test_gold.py` | every gold row listed in `gold/passing.txt` keeps translating to its reference or an alternative |
 | `test_sentences.py` | ordinary sentences, one rule or one condition each |
+| `test_protected_tokens.py` | web addresses, e-mail addresses and slot-like tokens pass through unchanged |
+| `test_cli.py` | the command translates each line of standard input and keeps its indentation |
+| `test_space.py` | the demo page installs the newest alpha, and its examples are rows of `gold/books.tsv` |
 | `test_native_sheet.py` | the filter that selects the sentences of `gold/native_todo.tsv`, and that the sheet holds the current output of the rules and no answer |
 
 ```bash
