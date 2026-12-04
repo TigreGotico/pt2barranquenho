@@ -541,7 +541,7 @@ def translate(text: str) -> str:
 
 def main() -> None:
     for line in sys.stdin:
-        print(translate(line.strip()))
+        print(translate(line.rstrip("\r\n")))
 
 
 if __name__ == "__main__":
