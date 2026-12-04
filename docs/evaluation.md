@@ -32,7 +32,7 @@ Four gold files test the translator. `gold/README.md` describes their columns an
 - The two external sets are the only text the rules were not built from. Most of it predates the 2025 norm, and its Portuguese is often a free gloss. The respelled set keeps each speaker's words and grammar and changes only the spelling, following the Convenção. The difference between the two sets shows how much of the error is spelling.
 - An independent review checked every row of the respelled set against the Convenção and the Gramática (`gold/external_respelled_review.tsv`). The respelling follows the same norm as the rules, so its scores are higher than those of `external.tsv`. Only the differences in words and grammar are evidence that the respelling did not create.
 
-A full test needs everyday Portuguese sentences that native speakers translate into the 2025 spelling. No such set exists yet.
+A full test needs everyday Portuguese sentences that native speakers translate into the 2025 spelling. No such set exists yet. `gold/native_todo.tsv` is the sheet for it: 150 sentences of the OVOS voice assistant with the output of the rules and an empty column for the speaker. No speaker has filled it, so nothing scores against it.
 
 ## Commands
 
@@ -59,6 +59,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 | `test_grammar_tables.py` | the paradigms and closed-class tables printed in the Gramática, table by table |
 | `test_gold.py` | every gold row listed in `gold/passing.txt` keeps translating to its reference or an alternative |
 | `test_sentences.py` | ordinary sentences, one rule or one condition each |
+| `test_native_sheet.py` | the filter that selects the sentences of `gold/native_todo.tsv`, and that the sheet holds the current output of the rules and no answer |
 
 ```bash
 uv run --with pytest --with sacrebleu --with-editable . python -m pytest -q
