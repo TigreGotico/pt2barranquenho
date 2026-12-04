@@ -43,6 +43,25 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 
 `external_respelled_review.tsv` holds the verdicts of an independent review of every row against the Convenção, the Gramática and the dictionary: 28 OK, 2 FIX, 4 DOUBT. Both FIX rows were corrected. The DOUBT rows keep the speaker's published form where the norm does not require a change.
 
+## native_todo.tsv
+
+`native_todo.tsv` is a sheet for a native speaker. It holds 89 everyday pt-PT sentences from the OVOS voice assistant: what a user says to the assistant, and what the assistant answers. The sentences come from the pt-PT `.dialog` and `.intent` files of 24 OVOS skills and components. Each is a repository of the OpenVoiceOS organisation on GitHub that GitHub lists as Apache-2.0. The `source` column names the repository of each row.
+
+| Column | Content |
+| --- | --- |
+| `id` | `n002` to `n147`. A removed row keeps its number, so the numbers have gaps |
+| `pt` | the Portuguese sentence |
+| `rules` | the output of `pt2barranquenho` for that sentence |
+| `barr` | empty: the speaker writes the Barranquenho here |
+| `area` | the rule area the sentence tests: `gostar`, `faz`, `perfect`, `periphrasis`, `pronoun` or `spelling` |
+| `source` | the OpenVoiceOS repository that the sentence comes from |
+
+The speaker writes how a person from Barrancos says the sentence. The `rules` column is only a starting point and can be wrong.
+
+`scripts/native_sheet.py` selected 150 rows from the dialog and intent files that it was given. The script has no list of skills: the files on its command line decide. 61 rows were then removed by hand: 10 from a quote skill, 33 from five repositories that GitHub does not list as Apache-2.0, 3 with a determiner that does not agree, 11 that lean to pt-BR or read badly, and 4 near copies or lines of game narration.
+
+When a speaker fills the sheet, the filled rows go into `native.tsv` in the columns of `books.tsv`, and `native_todo.tsv` and its test are deleted. `native.tsv` is then the first test set that the rules did not see.
+
 ## passing.txt
 
 `passing.txt` lists the ids that `pt2barranquenho` translates correctly. `tests/test_gold.py` fails when one of them breaks. When a change fixes more rows, add their ids to the list.
