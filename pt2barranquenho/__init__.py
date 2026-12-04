@@ -47,12 +47,12 @@ CLOSED = {
     "quanto": "quantu", "quanta": "quanta", "quantos": "quantuh", "quantas": "quantah", "quais": "quaih",
     # qual keeps its -l and takes cu, Convenção 2.6 (mal, tal, cual); the Gramática tables print quà.
     "qual": "cual",
-    # Numerals, Gramática III 1.1.8.
     # outrem is oxytone: otrén, Gramática III 1.1.6.
     "outrem": "otrén",
     # Nouns in -or with an open final vowel, which the Portuguese spelling does not show: caló, Gramática II 2;
     # capela-mó, Convenção Aplicação.
     "calor": "caló", "mor": "mó",
+    # Numerals, Gramática III 1.1.8.
     "dois": "doih", "duas": "duah", "três": "trêh", "seis": "seih", "dez": "déh", "dezasseis": "dezassei",
     "dezassete": "dezasseti",
     # Prepositions and conjunctions, Gramática III 1.2.6; e > i, Convenção 1.3; ou > o, Convenção 1.7; por > pur,
@@ -353,9 +353,9 @@ IRREGULAR_PRETERITE = {"fiz": ("tenho", "feito"), "fez": ("tem", "feito"), "vi":
                        "veio": ("tem", "vindo"), "tive": ("tenho", "tido"), "teve": ("tem", "tido"),
                        "estive": ("tenho", "estado"), "esteve": ("tem", "estado"), "escrevi": ("tenho", "escrito"),
                        "escreveu": ("tem", "escrito"), "abri": ("tenho", "aberto"), "abriu": ("tem", "aberto"),
-                       "li": ("tenho", "lido"), "leu": ("tem", "lido")}
-IRREGULAR_PRETERITE.update({"descobri": ("tenho", "descoberto"), "descobriu": ("tem", "descoberto"),
-                            "cobri": ("tenho", "coberto"), "cobriu": ("tem", "coberto")})
+                       "li": ("tenho", "lido"), "leu": ("tem", "lido"),
+                       "descobri": ("tenho", "descoberto"), "descobriu": ("tem", "descoberto"),
+                       "cobri": ("tenho", "coberto"), "cobriu": ("tem", "coberto")}
 # -arei, -erei, -irei and -orei are left out: they are also the 1sg future (farei, comprarei), so a preterite such as parei
 # stays as it is.
 REGULAR_PRETERITE = re.compile(r"^(\w*[aeiou]\w*?)((?<![aeio]r)ei|ou|(?<=[cdtnsrlmvgbp])i|eu|iu)$")
@@ -371,7 +371,7 @@ def perfect(m: re.Match) -> str:
         return m[0]                                                  # a name: Henri; a noun: um colibri
     if low in IRREGULAR_PRETERITE:
         aux, participle = IRREGULAR_PRETERITE[low]
-    elif low not in NOT_PRETERITE | NOUNS.keys() and not any(c in ACCENTED for c in low) and \
+    elif low not in NOT_PRETERITE and low not in NOUNS and not any(c in ACCENTED for c in low) and \
             (form := REGULAR_PRETERITE.match(low)):
         stem, ending = form.groups()
         if ending in ("ei", "ou"):
@@ -403,35 +403,58 @@ def ongoing_perfect(clause: str) -> str:
     return clause[:start] + (span[0].upper() + span[1:] if first else span) + clause[end:]
 
 
+# "de" before que or quem and a gostar form: translate() drops it.
+DE_QUE_GOSTAR = re.compile(r"(?<!certeza )(?<!ideia )(?<!medo )(?<!facto )(?<!receio )\b([Dd])e (que|quem) ((?:\w+ ){0,2})"
+                           r"(?=(gost\w*)(?!\s+(?:muito\s+)?d))")
+# Impersonal faz + an amount of time takes haver, Convenção 3.1: poih, que ai binti anu. After a subject, faz is
+# fazer (u Joãu fah trinta anu). The span of time ends the phrase or opens a que clause; otherwise faz is the
+# weather, a birthday or a habit (faz um dia lindo, faz anos o João, faz duas horas de ginástica).
+FAZ_TIME = re.compile(r"(^|[^\w\s]\s*|\b(?:que|pois|já|e|mas|porque|quase|agora|hoje|ainda)\s+)([Ff])az "
+                      r"(?=(?:(?:já|quase|cerca de|mais de|menos de|uns|umas) )?(?:\d+|um|uma|meia|dois|duas|três|quatro|"
+                      r"cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|cem|muit[oa]s?|"
+                      r"pouc[oa]s?|algu(?:m|ns)|algumas|vári[oa]s|bastantes?|tant[oa]s?|mais|menos) (?:\w+ )?"
+                      r"(?:anos?|mês|meses|semanas?|dias?|horas?|minutos?|tempo)\b"
+                      r"(?=\s*(?:$|[^\w\s]|que\b|desde\b|atrás\b|e\b))|anos que\b)", re.IGNORECASE)
+
+
+def climb(aux: str, verb: str, pronoun: str) -> str:
+    """Put the pronoun of an infinitive before its auxiliary."""
+    if aux[0].isupper():
+        aux, pronoun = aux[0].lower() + aux[1:], pronoun.capitalize()
+    return f"{pronoun} {aux} {verb}"
+
+
+# URLs, e-mail addresses and slot-like tokens (vinte_e_um) stay as they are.
+PROTECTED = re.compile(r"(https?://\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\w+(?:_\w+)+)")
+
+
 def translate(text: str) -> str:
     """Translate pt-PT text to Barranquenho, one sentence or line at a time. Spacing and punctuation are kept."""
+    if "\n" in text:
+        return "\n".join(translate(line) for line in text.split("\n"))
+    protected = PROTECTED.findall(text)
+    if protected:
+        # A number passes through the rules unchanged and keeps the context of the words around it.
+        base = 900000000
+        while str(base) in text:
+            base += 1000
+        masked = iter(range(base, base + len(protected)))
+        out = translate(PROTECTED.sub(lambda m: str(next(masked)), text))
+        for n, original in enumerate(protected):
+            out = out.replace(str(base + n), original)
+        return out
     if text.isupper():
         return translate(text.lower()).upper()
     # de que ... gostava: the relative clause speaks of someone else, so the ambiguous form takes lhe.
-    text = re.sub(r"(?<!certeza )(?<!ideia )(?<!medo )(?<!facto )(?<!receio )\b([Dd])e (que|quem) ((?:\w+ ){0,2})"
-                  r"(?=(gost\w*)(?!\s+(?:muito\s+)?d))",
-                  lambda m: (m[2][0].upper() + m[2][1:] if m[1] == "D" else m[2]) + " " + m[3] +
-                  ("lhe " if m[4].lower() in ("gostava", "gostaria") and not LIKER.keys() & set(m[3].lower().split())
-                   else ""), text)
+    text = DE_QUE_GOSTAR.sub(
+        lambda m: (m[2][0].upper() + m[2][1:] if m[1] == "D" else m[2]) + " " + m[3] +
+        ("lhe " if m[4].lower() in ("gostava", "gostaria") and not LIKER.keys() & set(m[3].lower().split()) else ""),
+        text)
     text = GOSTAR_PHRASE.sub(without_de, text)
     text = "".join(ongoing_perfect(clause) for clause in re.split(r"([.;:!?]+)", text))
-    # Impersonal faz + an amount of time takes haver, Convenção 3.1: poih, que ai binti anu. After a subject, faz is
-    # fazer (u Joãu fah trinta anu). The span of time ends the phrase or opens a que clause; otherwise faz is the
-    # weather, a birthday or a habit (faz um dia lindo, faz anos o João, faz duas horas de ginástica).
-    text = re.sub(r"(^|[^\w\s]\s*|\b(?:que|pois|já|e|mas|porque|quase|agora|hoje|ainda)\s+)([Ff])az "
-                  r"(?=(?:(?:já|quase|cerca de|mais de|menos de|uns|umas) )?(?:\d+|um|uma|meia|dois|duas|três|quatro|"
-                  r"cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|cem|muit[oa]s?|"
-                  r"pouc[oa]s?|algu(?:m|ns)|algumas|vári[oa]s|bastantes?|tant[oa]s?|mais|menos) (?:\w+ )?"
-                  r"(?:anos?|mês|meses|semanas?|dias?|horas?|minutos?|tempo)\b"
-                  r"(?=\s*(?:$|[^\w\s]|que\b|desde\b|atrás\b|e\b))|anos que\b)",
-                  lambda m: m[1] + ("H" if m[2] == "F" else "h") + "á ", text, flags=re.IGNORECASE)
+    text = FAZ_TIME.sub(lambda m: m[1] + ("H" if m[2] == "F" else "h") + "á ", text)
     # Periphrases, Gramática IV 1.3 and Convenção 3.1. A pronoun on the infinitive climbs before the auxiliary
     # (me bô a labá, nuh ehtá bendu); estar a + infinitive takes the gerund; ir + infinitive takes a (bô a fazê).
-    def climb(aux: str, verb: str, pronoun: str) -> str:
-        if aux[0].isupper():
-            aux, pronoun = aux[0].lower() + aux[1:], pronoun.capitalize()
-        return f"{pronoun} {aux} {verb}"
-
     text = re.sub(rf"\b({ESTAR} a) (\w+[aei]r)-({CLITIC_WORDS})\b", lambda m: climb(m[1], m[2], m[3]), text,
                   flags=re.IGNORECASE)
     text = re.sub(rf"\b({ESTAR}(?:-\w+)?) a (\w+?)([aei])r\b", r"\1 \2\3ndo", text, flags=re.IGNORECASE)
@@ -518,7 +541,7 @@ def translate(text: str) -> str:
 
 def main() -> None:
     for line in sys.stdin:
-        print(translate(line.strip()))
+        print(translate(line.rstrip("\r\n")))
 
 
 if __name__ == "__main__":
