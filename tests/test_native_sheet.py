@@ -42,13 +42,15 @@ def test_area_takes_the_first_matching_area():
     assert native_sheet.area("põe o volume no máximo") == "spelling"
 
 
-def test_the_sheet_holds_150_rows_with_the_current_rules_output_and_no_native_answer():
+def test_the_sheet_holds_89_rows_with_the_current_rules_output_and_no_native_answer():
     import csv
 
     from pt2barranquenho import translate
     path = Path(__file__).parent.parent / "gold" / "native_todo.tsv"
     rows = list(csv.DictReader(path.read_text(encoding="utf-8").splitlines(), delimiter="\t"))
-    assert len(rows) == len({r["id"] for r in rows}) == len({r["pt"] for r in rows}) == 150
+    assert len(rows) == len({r["id"] for r in rows}) == len({r["pt"] for r in rows}) == 89
     assert [r["rules"] for r in rows] == [translate(r["pt"]) for r in rows]
     assert {r["barr"] for r in rows} == {""}
     assert {r["area"] for r in rows} == {"gostar", "faz", "periphrasis", "pronoun", "spelling"}
+    assert len({r["source"] for r in rows}) == 24
+    assert all(r["source"].startswith("ovos-") for r in rows)
