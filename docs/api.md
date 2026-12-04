@@ -48,7 +48,7 @@ word("três")       # 'trêh'
 
 ## Command `pt2barranquenho`
 
-The command reads standard input and prints `translate(line)` for each line, with the line's outer whitespace removed.
+The command reads standard input and prints `translate(line)` for each line. A line keeps its indentation and its trailing spaces. The package needs Python 3.10 or later.
 
 ---
 [← Quickstart](quickstart.md) · [Home](index.md) · [How it works →](how-it-works.md)
