@@ -28,12 +28,12 @@ n048	Não percebi a que data se refere.	Nãu percebí a que data se referi.		pro
 n049	dê-me a data do calendário	me dê a data du calendáriu		pronoun	ovos-skill-date-time
 n052	leia-me as notícias de hoje	me lêa ah notícia de oji		pronoun	ovos-skill-news
 n055	diz-me o que ouviste	me dih u que obihti		pronoun	ovos-skill-parrot
-n057	Desculpe, o seu pedido não estava claro. Por favor, repita-o.	Dehculpi, u sê pedidu nãu ehtaba claru. Pur fabô, u repita.		pronoun	ovos-transcription-validator
+n057	Desculpe, o seu pedido não estava claro. Por favor, repita-o.	Dehculpi, u sê pedidu nãu ehtaba claru. Pur fabô, u repita.		pronoun	ovos-transcription-validator-plugin
 n058	A que horas se põe o sol hoje	A que ora se põe u só oji		pronoun	ovos-skill-weather
 n059	Posso dizer-vos a previsão para os próximos sete dias.	Possu dizê-buh a prebisãu para uh próximu seti dia.		pronoun	ovos-skill-weather
 n062	atualize-me com as notícias	m'atualizi con ah notícia		pronoun	ovos-skill-news
 n063	explique-me as notícias de hoje	m'ehpliqui ah notícia de oji		pronoun	ovos-skill-news
-n065	Desculpe, não entendi. Importa-se de repetir?	Dehculpi, nãu entendí. S'importa de repetí?		pronoun	ovos-transcription-validator
+n065	Desculpe, não entendi. Importa-se de repetir?	Dehculpi, nãu entendí. S'importa de repetí?		pronoun	ovos-transcription-validator-plugin
 n067	informe-me as notícias de última hora	m'informi ah notícia de última ora		pronoun	ovos-skill-news
 n068	começar a contar até 14 com números ordinais em escala longa	começá a contá ahta 14 con númeru ordinai en ehcala longa		spelling	ovos-skill-count
 n069	contar até 90 com números cardinais em escala longa	contá ahta 90 con númeru cardinai en ehcala longa		spelling	ovos-skill-count
@@ -65,7 +65,7 @@ n108	contar para sempre com números ordinais em escala curta	contá para sempri
 n109	Não consigo aceder a câmara	Nãu consigu acedê a câmara		spelling	ovos-skill-camera
 n111	falha na captura de ecrã	falha na captura de ecrán		spelling	ovos-skill-screenshot
 n114	Como nenhuma persona está ativa, continuo a usar a minha personalidade padrão por enquanto	Comu nenhuma persona ehtá atiba, continuu a usá a minha personalidadi padrãu pur encuantu		spelling	ovos-persona
-n115	Hmm, não tenho a certeza se ouvi bem. Pode repetir?	Hmm, nãu tenhu a certeza s'obí ben. Podi repetí?		spelling	ovos-transcription-validator
+n115	Hmm, não tenho a certeza se ouvi bem. Pode repetir?	Hmm, nãu tenhu a certeza s'obí ben. Podi repetí?		spelling	ovos-transcription-validator-plugin
 n116	Eu sou bom a repetir coisas	Eu sô bon a repetí coisa		spelling	ovos-skill-parrot
 n118	Volume atualizado para o nível máximo	Bolumi atualizadu para u nibè máximu		spelling	ovos-skill-volume
 n119	Não sei como responder a isso.	Nãu sê comu rehpondê a issu.		spelling	ovos-skill-fallback-unknown
