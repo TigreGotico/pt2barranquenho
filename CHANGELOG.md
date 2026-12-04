@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4a2](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a1...0.1.4a2)
+
+**Merged pull requests:**
+
+- test: add a native-speaker sheet of 89 OVOS sentences [\#4](https://github.com/TigreGotico/pt2barranquenho/pull/4) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.4a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.3a1...0.1.4a1)
