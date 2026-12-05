@@ -21,7 +21,7 @@ Four gold files test the translator. `gold/README.md` describes their columns an
 | `gold/books.tsv` | 321 | the examples of the two books, each checked on its page | 40.3 | 0.841 | 85.1 |
 | `gold/convention_text.tsv` | 8 | the text the Convenção prints to show the norm applied | 59.1 | 0.250 | 94.8 |
 | `gold/external_respelled.tsv` | 34 | sentences from other sources, respelled into the 2025 norm | 34.2 | 0.118 | 61.7 |
-| `gold/external.tsv` | 36 | the same sentences in their published spelling | 37.1 | 0.000 | 40.8 |
+| `gold/external.tsv` | 36 | the 34 sentences of `external_respelled.tsv` and two more (`x006`, `x033`), in their published spelling | 37.1 | 0.000 | 40.8 |
 
 "Exact" accepts the reference or any alternative the books print, after lowercasing. chrF2 is corpus chrF from sacrebleu. "Copy the Portuguese" scores the input unchanged, as a floor.
 
@@ -49,7 +49,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 
 ## Tests
 
-`tests/` holds 10 files:
+`tests/` holds 11 files:
 
 | File | What it checks |
 | --- | --- |
@@ -60,6 +60,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 | `test_gold.py` | every gold row listed in `gold/passing.txt` keeps translating to its reference or an alternative |
 | `test_sentences.py` | ordinary sentences, one rule or one condition each |
 | `test_protected_tokens.py` | web addresses, e-mail addresses and slot-like tokens pass through unchanged |
+| `test_results.py` | each cell of the score table on this page equals `benchmarks/results.json` |
 | `test_cli.py` | the command translates each line of standard input and keeps its indentation |
 | `test_space.py` | the demo page installs the newest alpha, and its examples are rows of `gold/books.tsv` |
 | `test_native_sheet.py` | the filter that selects the sentences of `gold/native_todo.tsv`, and that the sheet holds the current output of the rules and no answer |
