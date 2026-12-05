@@ -26,7 +26,7 @@ python scripts/verify_citations.py rules/citations.tsv convencao=<Convenção PD
 
 Some rules come from Portuguese grammar, not from the books, and the code comments mark them "Portuguese":
 
-- `nuclei` and `stressed_nucleus` find the stressed syllable by the Portuguese accent rules. The books state their rules by stress, and the Portuguese spelling shows where the stress falls.
+- `_nuclei` and `_stressed_nucleus` find the stressed syllable by the Portuguese accent rules. The books state their rules by stress, and the Portuguese spelling shows where the stress falls.
 - `SUBJECTS`, `PROCLISIS`, `CONJUNCTION_NEXT`, `QUESTION_VERBS` and `SUBJUNCTIVE` tell the pronoun *se* from the conjunction *se*. The Convenção writes them differently (*se*, *si*). The Portuguese input does not mark the difference, so the code decides from the neighbouring words: pt-PT never opens a clause with an atonic pronoun.
 - `IR_PAST_AFTER` decides when *foi* + infinitive is *ir* and not *ser*, and `MOTION` when *foram* is a verb of motion.
 - An enclitic *-lo* restores the verb's lost *-r* or *-s* (*fazê-lo* > *fazer*).
@@ -34,7 +34,7 @@ Some rules come from Portuguese grammar, not from the books, and the code commen
 - Initials, names with an apostrophe or an inner capital, and template slots such as `{name}` pass through unchanged.
 - `GOSTAR`, `LIKER` and `NOUN_BEFORE` decide when *gosto* is the verb and who likes. At the start of a clause, *gostava* and *gostaria* take the polite 1st person of pt-PT; after a noun, the 3rd person.
 - The *faz* + time rule needs an amount (*faz vinte anos*) that ends the phrase or opens a *que* clause, because *faz anos o João*, *faz bom tempo* and *faz duas horas de ginástica* are a birthday, the weather and a habit.
-- `ongoing_perfect` rewrites only singular preterites next to *hoje* or *este ano*, up to a comma or a subordinate clause. It skips a clause dated with *ontem*, *há* + time or a year, a word after an article, and the *-arei*, *-erei*, *-irei* and *-orei* forms, which can be futures.
+- `_ongoing_perfect` rewrites only singular preterites next to *hoje* or *este ano*, up to a comma or a subordinate clause. It skips a clause dated with *ontem*, *há* + time or a year, a word after an article, and the *-arei*, *-erei*, *-irei* and *-orei* forms, which can be futures.
 - `OPEN_R` lists the words whose final stressed *e* or *o* is open in pt-PT (*mulhé*, *melhó*). The Portuguese spelling does not show the quality.
 
 The nouns in `LEXICON` come from the Gramática examples. The *Dicionário de Barranquenho* (2025) has an entry for each one with the same Portuguese gloss, and its corrected edition is the Hugging Face dataset `TigreGotico/dicionario_barranquenho`. Words that the dictionary glosses broadly (*barquinaçu*: queda, rombo, solavanco) are left out.

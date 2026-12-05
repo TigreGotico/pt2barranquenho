@@ -72,6 +72,6 @@ def test_token_in_sentence_unchanged(text, expected):
 
 
 def test_a_text_with_every_digit_set_still_translates():
-    from pt2barranquenho import DIGIT_ZEROS
-    digits = "".join(chr(zero) for zero in DIGIT_ZEROS)
+    from pt2barranquenho import _digit_zeros
+    digits = "".join(chr(zero) for zero in _digit_zeros())
     assert translate(digits + " https://x.pt") == digits + " https://x.pt"

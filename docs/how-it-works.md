@@ -15,8 +15,8 @@ The passes run in this order, and each one works on Portuguese, before any spell
 
 1. **A line in capitals** is converted in lowercase and given back in capitals.
 2. ***de que* + *gostar***: *De que gostas?* loses *de* (Gramática IV 1.2).
-3. ***gostar***: the verb loses *de* and takes a dative pronoun (`GOSTAR_PHRASE`, `without_de`).
-4. **The compound perfect**: in a clause with *hoje* or *este ano*, a singular preterite becomes *ter* + participle (`ongoing_perfect`, Gramática III 1.2.5.1).
+3. ***gostar***: the verb loses *de* and takes a dative pronoun (`GOSTAR_PHRASE`, `_without_de`).
+4. **The compound perfect**: in a clause with *hoje* or *este ano*, a singular preterite becomes *ter* + participle (`_ongoing_perfect`, Gramática III 1.2.5.1).
 5. ***faz* + time**: an impersonal *faz* before a span of time becomes *há* (Convenção 3.1).
 6. **Periphrases**: *estar a* + infinitive takes the gerund, *ir* + infinitive takes *a*, and *ter de* becomes *ter que*. A pronoun on the infinitive moves before the auxiliary (Gramática IV 1.3, Convenção 3.1, Convenção 2.7).
 7. ***vinte e N*** becomes one word (Gramática III 1.1.8).
@@ -44,7 +44,7 @@ The text is split into words and separators. For each word, the loop decides fro
 
 ## The spelling rules in `word`
 
-`word` converts one word. It first finds the stressed syllable by the Portuguese accent rules (`stressed_nucleus`), because the books state their rules by stress. Then it applies these rules in order:
+`word` converts one word. It first finds the stressed syllable by the Portuguese accent rules (`_stressed_nucleus`), because the books state their rules by stress. Then it applies these rules in order:
 
 | Rule | Example | Source |
 | --- | --- | --- |
