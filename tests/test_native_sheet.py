@@ -30,6 +30,8 @@ def test_a_pt_pt_line_qualifies(line):
     "ir para a  faixa  a seguir",                                # slot cut out of a template
     "diz-me as horas em {location}",                             # template syntax
     "word net does not know the answer",                         # not Portuguese
+    "faz tempo que não te vejo",                                 # pt-PT: há muito tempo que
+    "Não consigo aceder a câmara",                               # pt-PT: aceder à câmara
 ])
 def test_a_pt_br_or_broken_line_is_left_out(line):
     assert not native_sheet.qualifies(line)
@@ -42,15 +44,16 @@ def test_area_takes_the_first_matching_area():
     assert native_sheet.area("põe o volume no máximo") == "spelling"
 
 
-def test_the_sheet_holds_89_rows_with_the_current_rules_output_and_no_native_answer():
+def test_the_sheet_holds_87_rows_with_the_current_rules_output_and_no_native_answer():
     import csv
 
     from pt2barranquenho import translate
     path = Path(__file__).parent.parent / "gold" / "native_todo.tsv"
     rows = list(csv.DictReader(path.read_text(encoding="utf-8").splitlines(), delimiter="\t"))
-    assert len(rows) == len({r["id"] for r in rows}) == len({r["pt"] for r in rows}) == 89
+    assert len(rows) == len({r["id"] for r in rows}) == len({r["pt"] for r in rows}) == 87
     assert [r["rules"] for r in rows] == [translate(r["pt"]) for r in rows]
     assert {r["barr"] for r in rows} == {""}
-    assert {r["area"] for r in rows} == {"gostar", "faz", "periphrasis", "pronoun", "spelling"}
+    assert {r["area"] for r in rows} == {"gostar", "periphrasis", "pronoun", "spelling"}
+    assert not {"n010", "n109"} & {r["id"] for r in rows}    # retired with their lines
     assert len({r["source"] for r in rows}) == 24
     assert all(r["source"].startswith("ovos-") for r in rows)

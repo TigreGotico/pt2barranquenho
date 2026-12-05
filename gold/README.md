@@ -45,7 +45,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 
 ## native_todo.tsv
 
-`native_todo.tsv` is a sheet for a native speaker. It holds 89 everyday pt-PT sentences from the OVOS voice assistant: what a user says to the assistant, and what the assistant answers. The sentences come from the pt-PT `.dialog` and `.intent` files of 24 OVOS skills and components. Each is a repository of the OpenVoiceOS organisation on GitHub that GitHub lists as Apache-2.0. The `source` column names the repository of each row.
+`native_todo.tsv` is a sheet for a native speaker. It holds 87 everyday pt-PT sentences from the OVOS voice assistant: what a user says to the assistant, and what the assistant answers. The sentences come from the pt-PT `.dialog` and `.intent` files of 24 OVOS skills and components. Each is a repository of the OpenVoiceOS organisation on GitHub that GitHub lists as Apache-2.0. The `source` column names the repository of each row.
 
 | Column | Content |
 | --- | --- |
@@ -53,7 +53,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 | `pt` | the Portuguese sentence |
 | `rules` | the output of `pt2barranquenho` for that sentence |
 | `barr` | empty: the speaker writes the Barranquenho here |
-| `area` | the rule area the sentence tests: `gostar`, `faz`, `perfect`, `periphrasis`, `pronoun` or `spelling` |
+| `area` | the rule area the sentence tests: `gostar`, `faz`, `perfect`, `periphrasis`, `pronoun` or `spelling`. No row of the sheet has the area `faz` or `perfect` |
 | `source` | the OpenVoiceOS repository that the sentence comes from |
 
 The speaker writes how a person from Barrancos says the sentence. The `rules` column is only a starting point and can be wrong.
