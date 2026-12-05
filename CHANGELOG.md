@@ -1,8 +1,28 @@
 # Changelog
 
+## [1.0.0a1](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.5a1...1.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: make internal helpers private, split translate into stages [\#36](https://github.com/TigreGotico/pt2barranquenho/pull/36) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+**Merged pull requests:**
+
+- fix: two sentences of the native sheet are not pt-PT [\#37](https://github.com/TigreGotico/pt2barranquenho/pull/37) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.5a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.5a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a2...0.1.5a1)
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a4...0.1.5a1)
+
+## [0.1.4a4](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a4) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a3...0.1.4a4)
+
+## [0.1.4a3](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a2...0.1.4a3)
 
 **Merged pull requests:**
 
