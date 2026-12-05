@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.4a3](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a2...0.1.4a3)
+
+**Merged pull requests:**
+
+- test: check the evaluation page against benchmarks/results.json [\#32](https://github.com/TigreGotico/pt2barranquenho/pull/32) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: check that each Space example translates to its gold row [\#31](https://github.com/TigreGotico/pt2barranquenho/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: keep input numbers, handles and tags through translate\(\) [\#30](https://github.com/TigreGotico/pt2barranquenho/pull/30) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.4a2](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a1...0.1.4a2)
