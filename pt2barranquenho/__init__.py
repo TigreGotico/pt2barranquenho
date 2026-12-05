@@ -424,8 +424,10 @@ def climb(aux: str, verb: str, pronoun: str) -> str:
     return f"{pronoun} {aux} {verb}"
 
 
-# URLs, e-mail addresses and slot-like tokens (vinte_e_um) stay as they are.
-PROTECTED = re.compile(r"(https?://\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\w+(?:_\w+)+)")
+# URLs, e-mail addresses, @handles, #tags and slot-like tokens (vinte_e_um) stay as they are.
+PROTECTED = re.compile(r"(https?://\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)[@#]\w+|\w+(?:_\w+)+)")
+# The zero of each Unicode decimal digit set after ASCII: 0x660 (Arabic-Indic), 0x6F0, 0x7C0, ...
+DIGIT_ZEROS = [c for c in range(0x660, 0x20000) if unicodedata.digit(chr(c), None) == 0 and chr(c).isdecimal()]
 
 
 def translate(text: str) -> str:
@@ -434,14 +436,14 @@ def translate(text: str) -> str:
         return "\n".join(translate(line) for line in text.split("\n"))
     protected = PROTECTED.findall(text)
     if protected:
-        # A number passes through the rules unchanged and keeps the context of the words around it.
-        base = 900000000
-        while str(base) in text:
-            base += 1000
-        masked = iter(range(base, base + len(protected)))
-        out = translate(PROTECTED.sub(lambda m: str(next(masked)), text))
-        for n, original in enumerate(protected):
-            out = out.replace(str(base + n), original)
+        # A number passes through the rules unchanged and keeps the context of the words around it. The masks
+        # use a digit set that the text does not contain, so no input number can match a mask.
+        zero = next((z for z in DIGIT_ZEROS if not any(z <= ord(c) < z + 10 for c in text)), DIGIT_ZEROS[0])
+        masks = [str(900000000 + n).translate({48 + d: zero + d for d in range(10)}) for n in range(len(protected))]
+        masked = iter(masks)
+        out = translate(PROTECTED.sub(lambda m: next(masked), text))
+        for mask, original in zip(masks, protected):
+            out = out.replace(mask, original)
         return out
     if text.isupper():
         return translate(text.lower()).upper()
