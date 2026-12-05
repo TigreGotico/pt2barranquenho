@@ -438,7 +438,7 @@ def translate(text: str) -> str:
     if protected:
         # A number passes through the rules unchanged and keeps the context of the words around it. The masks
         # use a digit set that the text does not contain, so no input number can match a mask.
-        zero = next(z for z in DIGIT_ZEROS if not any(z <= ord(c) < z + 10 for c in text))
+        zero = next((z for z in DIGIT_ZEROS if not any(z <= ord(c) < z + 10 for c in text)), DIGIT_ZEROS[0])
         masks = [str(900000000 + n).translate({48 + d: zero + d for d in range(10)}) for n in range(len(protected))]
         masked = iter(masks)
         out = translate(PROTECTED.sub(lambda m: next(masked), text))

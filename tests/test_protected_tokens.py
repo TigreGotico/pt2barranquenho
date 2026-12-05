@@ -69,3 +69,9 @@ def test_all_caps_line_is_translated():
 ])
 def test_token_in_sentence_unchanged(text, expected):
     assert translate(text) == expected
+
+
+def test_a_text_with_every_digit_set_still_translates():
+    from pt2barranquenho import DIGIT_ZEROS
+    digits = "".join(chr(zero) for zero in DIGIT_ZEROS)
+    assert translate(digits + " https://x.pt") == digits + " https://x.pt"
