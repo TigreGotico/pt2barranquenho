@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.1.4a3](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a3) (2026-12-05)
+## [0.1.4a4](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a4) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a2...0.1.4a3)
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a2...0.1.4a4)
 
 **Merged pull requests:**
 
