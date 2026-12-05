@@ -3,7 +3,6 @@ n002	eu gosto de tirar fotos	a min me gohta tirá fotu		gostar	ovos-skill-camera
 n003	gostaria de ouvir as notícias de última hora	me gohtaria obí ah notícia de última ora		gostar	ovos-skill-news
 n004	Eu gosto de ser um papagaio	A min me gohta sê un papagaiu		gostar	ovos-skill-parrot
 n009	Com qual gostarias de interagir	Con cual te gohtaria interagí		gostar	ovos-persona
-n010	faz tempo que não te vejo	fah tempu que nãu te beju		faz	ovos-skill-hello-world
 n016	em que idioma me estou a exprimir	en que idioma me tô ehprimindu		periphrasis	ovos-skill-diagnostics
 n025	Não tenho a certeza, mas estou a fazer o meu melhor para aprender.	Nãu tenhu a certeza, mah tô fazendu u mê melhó para aprendê.		periphrasis	ovos-skill-fallback-unknown
 n026	Não estou a ditar neste momento	Nãu tô ditandu nehti momentu		periphrasis	ovos-skill-dictation
@@ -62,7 +61,6 @@ n105	Que volume? 0 a 100 é possível.	Que bolumi? 0 a 100 é possibè.		spellin
 n106	qual é o meu endereço IP visto de fora na internet	cual é u mê endereçu IP bihtu de fora na internet		spelling	ovos-skill-ip
 n107	põe as notícias de última hora	põe ah notícia de última ora		spelling	ovos-skill-news
 n108	contar para sempre com números ordinais em escala curta	contá para sempri con númeru ordinai en ehcala curta		spelling	ovos-skill-count
-n109	Não consigo aceder a câmara	Nãu consigu acedê a câmara		spelling	ovos-skill-camera
 n111	falha na captura de ecrã	falha na captura de ecrán		spelling	ovos-skill-screenshot
 n114	Como nenhuma persona está ativa, continuo a usar a minha personalidade padrão por enquanto	Comu nenhuma persona ehtá atiba, continuu a usá a minha personalidadi padrãu pur encuantu		spelling	ovos-persona
 n115	Hmm, não tenho a certeza se ouvi bem. Pode repetir?	Hmm, nãu tenhu a certeza s'obí ben. Podi repetí?		spelling	ovos-transcription-validator-plugin

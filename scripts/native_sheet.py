@@ -36,6 +36,11 @@ NOT_PT_PT = re.compile(r"\bvocê|\bcara\b|\bgente\b|\btela\b|\bplayer\b|\bmídia
                        r"|\w+ndo\b|\btu gostaria\b|\btenho certeza|\bpor favor me\b|\b(?:para|com|de) (?:meu|minha|sua)\b"
                        r"|(?:^|[.!?]\s+)(?:me|te|se|lhe|meu|minha|meus|minhas)\s|\bsua própria"
                        r"|\b(?:estao|esta a|ultima|nao|voce)\b|\w+cao\b|\bo reprodução|\bé tu é", re.IGNORECASE)
+# Lines of the OVOS files that are not correct pt-PT, with the reason. Their sheet ids stay unused.
+REJECTED = {
+    "faz tempo que não te vejo": "pt-PT uses «há muito tempo que» (Ciberdúvidas 3801, 35503)",          # n010
+    "Não consigo aceder a câmara": "«aceder» takes «a», so the form is «à câmara» (Priberam, aceder)",  # n109
+}
 TEMPLATE = re.compile(r"[{}()|\[\]<>#]|\s{2}")    # two spaces: a slot cut out of an intent template
 
 
@@ -48,7 +53,7 @@ def qualifies(line: str) -> bool:
     if words and any(w[:4] == words[-1][:4] for w in words[:-1]):     # "a hora actual horas": a broken expansion
         return False
     return 4 <= len(line.split()) <= 25 and not TEMPLATE.search(line) and len(PORTUGUESE.findall(line)) >= 2 \
-        and not NOT_PT_PT.search(line)
+        and not NOT_PT_PT.search(line) and line not in REJECTED
 
 
 def main():
