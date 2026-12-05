@@ -1,0 +1,111 @@
+# Changelog
+
+## [0.1.5a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.5a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a2...0.1.5a1)
+
+**Merged pull requests:**
+
+- test: check the evaluation page against benchmarks/results.json [\#32](https://github.com/TigreGotico/pt2barranquenho/pull/32) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: check that each Space example translates to its gold row [\#31](https://github.com/TigreGotico/pt2barranquenho/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: keep input numbers, handles and tags through translate\(\) [\#30](https://github.com/TigreGotico/pt2barranquenho/pull/30) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.4a2](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.4a1...0.1.4a2)
+
+**Merged pull requests:**
+
+- test: add a native-speaker sheet of 89 OVOS sentences [\#4](https://github.com/TigreGotico/pt2barranquenho/pull/4) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.4a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.4a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.3a1...0.1.4a1)
+
+**Merged pull requests:**
+
+- fix: space/index.html is the page that the Space serves [\#24](https://github.com/TigreGotico/pt2barranquenho/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.3a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.2a1...0.1.3a1)
+
+**Merged pull requests:**
+
+- fix: the command keeps the indentation of each line [\#22](https://github.com/TigreGotico/pt2barranquenho/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.2a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.2a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a7...0.1.2a1)
+
+**Merged pull requests:**
+
+- fix: pass URLs, e-mail addresses and slot-like tokens through unchanged [\#20](https://github.com/TigreGotico/pt2barranquenho/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.1a7](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a7) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a6...0.1.1a7)
+
+**Merged pull requests:**
+
+- docs: complete pages, index, navigation and agent hints [\#17](https://github.com/TigreGotico/pt2barranquenho/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.1a6](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a6) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a5...0.1.1a6)
+
+**Merged pull requests:**
+
+- refactor: remove redirect helpers, defensive layers and narration [\#16](https://github.com/TigreGotico/pt2barranquenho/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.1a5](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a5) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a4...0.1.1a5)
+
+**Merged pull requests:**
+
+- ci: add the informational docs standard check [\#13](https://github.com/TigreGotico/pt2barranquenho/pull/13) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.1a4](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a4) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a3...0.1.1a4)
+
+**Merged pull requests:**
+
+- docs: chrF2 figure on the evaluation page and footers on every page [\#10](https://github.com/TigreGotico/pt2barranquenho/pull/10) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.1a3](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a3) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a2...0.1.1a3)
+
+**Merged pull requests:**
+
+- test: store chrF2 at 4 decimals so a table rounds it once [\#8](https://github.com/TigreGotico/pt2barranquenho/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.1a2](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a2) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.1a1...0.1.1a2)
+
+**Merged pull requests:**
+
+- test: write gold-set scores to benchmarks/results.json [\#7](https://github.com/TigreGotico/pt2barranquenho/pull/7) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.1a1](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.1a1) (2026-10-24)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/0.1.0a2...0.1.1a1)
+
+**Merged pull requests:**
+
+- fix: translate each line of a text on its own [\#5](https://github.com/TigreGotico/pt2barranquenho/pull/5) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.1.0a2](https://github.com/TigreGotico/pt2barranquenho/tree/0.1.0a2) (2026-10-24)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/87ce7f843404611baa746c8233d24cac0f021806...0.1.0a2)
+
+**Merged pull requests:**
+
+- ci: add the alpha and stable release workflows [\#2](https://github.com/TigreGotico/pt2barranquenho/pull/2) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+
+
+\* *This Changelog was automatically generated by [github_changelog_generator](https://github.com/github-changelog-generator/github-changelog-generator)*
