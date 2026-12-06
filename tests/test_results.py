@@ -19,3 +19,28 @@ def test_each_cell_of_the_page_equals_the_result_file():
         r = RESULTS[name]["all"]
         assert (rows, copy_chrf2, rules_exact, rules_chrf2) == \
             (str(r["rows"]), f"{r['copy_chrf2']:.1f}", f"{r['rules_exact']:.3f}", f"{r['rules_chrf2']:.1f}"), name
+
+
+def test_the_result_file_equals_a_fresh_scoring_of_the_gold_sets():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from benchmark import compute
+    assert compute() == RESULTS
+
+
+def test_the_figure_text_holds_the_numbers_of_the_result_file():
+    alt = re.search(r'alt="([^"]+)"', PAGE).group(1)
+    expected = "chrF2 from copying the Portuguese to the rules: " + ", ".join(
+        f"{name} {RESULTS[name]['all']['copy_chrf2']:.1f} to {RESULTS[name]['all']['rules_chrf2']:.1f}"
+        for name in ("books", "convention_text", "external_respelled", "external")) + "."
+    assert alt == expected
+
+
+def test_the_page_names_the_rows_that_only_external_has():
+    def ids(name):
+        return {line.split("\t")[0] for line in (ROOT / "gold" / f"{name}.tsv").read_text(encoding="utf-8").splitlines()[1:]}
+    extra = sorted(ids("external") - ids("external_respelled"))
+    assert ids("external_respelled") < ids("external")
+    row = next(line for line in PAGE.splitlines() if line.startswith("| `gold/external.tsv`"))
+    assert f"{len(ids('external_respelled'))} sentences" in row
+    assert all(f"`{i}`" in row for i in extra)
