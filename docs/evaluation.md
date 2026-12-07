@@ -9,10 +9,7 @@ see: limits.md
 
 Four gold files test the translator. `gold/README.md` describes their columns and how each was built.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/chrf-dark.svg">
-  <img alt="chrF2 from copying the Portuguese to the rules: books 40.3 to 85.1, convention_text 59.1 to 94.8, external_respelled 34.2 to 61.7, external 37.1 to 40.8." src="img/chrf.svg">
-</picture>
+![chrF2 from copying the Portuguese to the rules: books 40.3 to 85.1, convention_text 59.1 to 94.8, external_respelled 34.2 to 61.7, external 37.1 to 40.8.](img/chrf.png)
 
 `img/plot_chrf.py` makes this figure from `benchmarks/results.json`, which `scripts/benchmark.py --write` writes. `tests/test_results.py` scores the sets again and checks the file, the table and the figure text against it. `books` is a development set: the rules come from the same books.
 
