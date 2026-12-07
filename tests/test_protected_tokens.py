@@ -97,3 +97,13 @@ def test_input_holding_private_use_characters_survives():
 
 def test_input_equal_to_an_old_digit_mask_survives():
     assert translate("https://x.pt ٩٠٠٠٠٠٠٠٠ https://y.pt ٩٠٠٠٠٠٠٠١") == "https://x.pt ٩٠٠٠٠٠٠٠٠ https://y.pt ٩٠٠٠٠٠٠٠١"
+
+
+def test_input_holding_every_private_use_character_of_the_bmp_survives():
+    text = "".join(chr(c) for c in range(0xE000, 0xF900)) + " https://x.pt"
+    assert translate(text) == text
+
+
+@pytest.mark.xfail(strict=True, reason="#43: a vowel acronym outside the ACRONYM list translates in a line of capitals")
+def test_vowel_acronym_outside_the_list_in_all_caps_line_unchanged():
+    assert translate("O IVA") == "O IVA"

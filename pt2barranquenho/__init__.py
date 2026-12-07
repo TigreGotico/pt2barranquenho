@@ -434,7 +434,7 @@ ACRONYM = re.compile(r"\b(?:[B-DF-HJ-NP-TV-Z]{2,}|ONU|OMS|OTAN|NATO|EUA|UE|OCDE|
 
 
 # A mask counts as a word, so the words around a protected token keep their context.
-MASK_CHARS = r"\w\ue000-\uf8ff\U000f0000-\U000ffffd"
+MASK_CHARS = r"\w\ue000-\uf8ff\U000f0000-\U000ffffd\U00100000-\U0010fffd"
 SPLIT_WORDS = re.compile(rf"([{MASK_CHARS}]+(?:-[{MASK_CHARS}]+)*)")
 
 
@@ -445,7 +445,7 @@ def _through(text: str, pattern: re.Pattern) -> str:
     can equal a mask. Each mask keeps the place of its match among the words around it.
     """
     found = pattern.findall(text)
-    sentinel = next(chr(c) for c in range(0xE000, 0xF900) if chr(c) not in text)
+    sentinel = next(chr(c) for c in (*range(0xE000, 0xF900), *range(0x100000, 0x10FFFE)) if chr(c) not in text)
     masks = [sentinel + chr(0xF0000 + n) for n in range(len(found))]
     masked = iter(masks)
     out = translate(pattern.sub(lambda m: next(masked), text))
