@@ -1,4 +1,4 @@
-"""Draw docs/img/chrf.svg: chrF2 of the copy floor and of the rules on each gold set.
+"""Draw docs/img/chrf.png: chrF2 of the copy floor and of the rules on each gold set.
 
 Run from the repo root: python docs/img/plot_chrf.py
 """

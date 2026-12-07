@@ -9,10 +9,7 @@ see: ../README.md
 
 `pt2barranquenho` converts European Portuguese (pt-PT) text into Barranquenho, the language of Barrancos on the Portuguese border with Spain, with hand-written rules from two reference books, the *Convenção Ortográfica do Barranquenho* and the *Gramática Básica de Barranquenho* (Gonçalves, Navas, Correia; Universidade de Évora, 2025). No parallel corpus of Barranquenho exists, so the rules are the baseline until native data is available.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/chrf-dark.svg">
-  <img alt="chrF2 from copying the Portuguese to the rules: books 40.3 to 85.1, convention_text 59.1 to 94.8, external_respelled 34.2 to 61.7, external 37.1 to 40.8." src="img/chrf.svg">
-</picture>
+![chrF2 from copying the Portuguese to the rules: books 40.3 to 85.1, convention_text 59.1 to 94.8, external_respelled 34.2 to 61.7, external 37.1 to 40.8.](img/chrf.png)
 
 The output follows the spelling and grammar rules of the two books. It is not a native translation: no speaker has reviewed it, and Barranquenho has words and turns of phrase that rules cannot predict.
 

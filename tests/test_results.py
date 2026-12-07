@@ -29,7 +29,7 @@ def test_the_result_file_equals_a_fresh_scoring_of_the_gold_sets():
 
 
 def test_the_figure_text_holds_the_numbers_of_the_result_file():
-    alt = re.search(r'alt="([^"]+)"', PAGE).group(1)
+    alt = re.search(r'!\[([^\]]+)\]\(img/chrf\.png\)', PAGE).group(1)
     expected = "chrF2 from copying the Portuguese to the rules: " + ", ".join(
         f"{name} {RESULTS[name]['all']['copy_chrf2']:.1f} to {RESULTS[name]['all']['rules_chrf2']:.1f}"
         for name in ("books", "convention_text", "external_respelled", "external")) + "."
