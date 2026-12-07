@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2a2](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a1...1.0.2a2)
+
+**Merged pull requests:**
+
+- docs: plots as one white PNG each [\#45](https://github.com/TigreGotico/pt2barranquenho/pull/45) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a1](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.1a2...1.0.2a1)
