@@ -11,7 +11,6 @@ or tell a pronoun from a conjunction.
 import re
 import sys
 import unicodedata
-from functools import cache
 
 VOWELS = "aeiouáéíóúâêôãõàèòü"
 ACCENTED = "áéíóúâêôãõàèò"
