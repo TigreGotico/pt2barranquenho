@@ -1,4 +1,6 @@
 """URLs, e-mail addresses, handles, tags and slot-like tokens pass through translate() unchanged."""
+import unicodedata
+
 import pytest
 
 from pt2barranquenho import translate
@@ -45,9 +47,17 @@ def test_acronym_in_mixed_case_line_unchanged():
     assert translate("A CP e a ONU") == "A CP i a ONU"
 
 
-@pytest.mark.xfail(strict=True, reason="#28: in an all-capitals line an acronym is not told from a word without a list")
 def test_acronym_in_all_caps_line_unchanged():
     assert translate("A CP E A ONU") == "A CP I A ONU"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("A ONU E A CP", "A ONU I A CP"),
+    ("A NATO E A UE FALAM", "A NATO I A UE FALON"),
+    ("ISTO É UM AVISO", "IHTU É UN ABISU"),
+])
+def test_acronym_in_all_caps_line_keeps_its_letters(text, expected):
+    assert translate(text) == expected
 
 
 def test_all_caps_line_is_translated():
@@ -72,6 +82,28 @@ def test_token_in_sentence_unchanged(text, expected):
 
 
 def test_a_text_with_every_digit_set_still_translates():
-    from pt2barranquenho import _digit_zeros
-    digits = "".join(chr(zero) for zero in _digit_zeros())
-    assert translate(digits + " https://x.pt") == digits + " https://x.pt"
+    zeros = [c for c in range(0x660, 0x20000) if unicodedata.digit(chr(c), None) == 0 and chr(c).isdecimal()]
+    digits = "".join(chr(zero + d) for zero in zeros for d in range(10))
+    mask = "".join(chr(zeros[0] + int(d)) for d in "900000000")
+    text = f"{digits} {mask} https://x.pt 900000001"
+    assert translate(text) == text
+
+
+def test_input_holding_private_use_characters_survives():
+    private = "".join(chr(c) for c in range(0xE000, 0xE010)) + "".join(chr(c) for c in range(0xF0000, 0xF0010))
+    text = f"{private} https://x.pt {private} @ana"
+    assert translate(text) == text
+
+
+def test_input_equal_to_an_old_digit_mask_survives():
+    assert translate("https://x.pt ٩٠٠٠٠٠٠٠٠ https://y.pt ٩٠٠٠٠٠٠٠١") == "https://x.pt ٩٠٠٠٠٠٠٠٠ https://y.pt ٩٠٠٠٠٠٠٠١"
+
+
+def test_input_holding_every_private_use_character_of_the_bmp_survives():
+    text = "".join(chr(c) for c in range(0xE000, 0xF900)) + " https://x.pt"
+    assert translate(text) == text
+
+
+@pytest.mark.xfail(strict=True, reason="#43: a vowel acronym outside the ACRONYM list translates in a line of capitals")
+def test_vowel_acronym_outside_the_list_in_all_caps_line_unchanged():
+    assert translate("O IVA") == "O IVA"

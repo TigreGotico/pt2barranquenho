@@ -11,7 +11,6 @@ or tell a pronoun from a conjunction.
 import re
 import sys
 import unicodedata
-from functools import cache
 
 VOWELS = "aeiouáéíóúâêôãõàèòü"
 ACCENTED = "áéíóúâêôãõàèò"
@@ -429,29 +428,41 @@ def _climb(aux: str, verb: str, pronoun: str) -> str:
 PROTECTED = re.compile(r"(https?://\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)[@#]\w+|\w+(?:_\w+)+)")
 
 
-@cache
-def _digit_zeros() -> list[int]:
-    """The zero of each Unicode decimal digit set after ASCII: 0x660 (Arabic-Indic), 0x6F0, 0x7C0, ..."""
-    return [c for c in range(0x660, 0x20000) if unicodedata.digit(chr(c), None) == 0 and chr(c).isdecimal()]
+# In a line of capitals an acronym is not told from a word by its case. A run of consonants is not a Portuguese word, and
+# the others are the common acronyms with vowels. In mixed-case text every capitals word passes without this list.
+ACRONYM = re.compile(r"\b(?:[B-DF-HJ-NP-TV-Z]{2,}|ONU|OMS|OTAN|NATO|EUA|UE|OCDE|UEFA|FIFA|UNESCO|UNICEF)\b")
+
+
+# A mask counts as a word, so the words around a protected token keep their context.
+MASK_CHARS = r"\w\ue000-\uf8ff\U000f0000-\U000ffffd\U00100000-\U0010fffd"
+SPLIT_WORDS = re.compile(rf"([{MASK_CHARS}]+(?:-[{MASK_CHARS}]+)*)")
+
+
+def _through(text: str, pattern: re.Pattern) -> str:
+    """Translate the text around each match of the pattern and put the matches back as they are.
+
+    A mask is a private-use character that the text does not hold, followed by one that numbers the match, so no input
+    can equal a mask. Each mask keeps the place of its match among the words around it.
+    """
+    found = pattern.findall(text)
+    sentinel = next(chr(c) for c in (*range(0xE000, 0xF900), *range(0x100000, 0x10FFFE)) if chr(c) not in text)
+    masks = [sentinel + chr(0xF0000 + n) for n in range(len(found))]
+    masked = iter(masks)
+    out = translate(pattern.sub(lambda m: next(masked), text))
+    for mask, original in zip(masks, found):
+        out = out.replace(mask, original)
+    return out
 
 
 def translate(text: str) -> str:
     """Translate pt-PT text to Barranquenho, one sentence or line at a time. Spacing and punctuation are kept."""
     if "\n" in text:
         return "\n".join(translate(line) for line in text.split("\n"))
-    protected = PROTECTED.findall(text)
-    if protected:
-        # A number passes through the rules unchanged and keeps the context of the words around it. The masks
-        # use a digit set that the text does not contain, so no input number can match a mask.
-        zeros = _digit_zeros()
-        zero = next((z for z in zeros if not any(z <= ord(c) < z + 10 for c in text)), zeros[0])
-        masks = [str(900000000 + n).translate({48 + d: zero + d for d in range(10)}) for n in range(len(protected))]
-        masked = iter(masks)
-        out = translate(PROTECTED.sub(lambda m: next(masked), text))
-        for mask, original in zip(masks, protected):
-            out = out.replace(mask, original)
-        return out
+    if PROTECTED.search(text):
+        return _through(text, PROTECTED)
     if text.isupper():
+        if ACRONYM.search(text):
+            return _through(text, ACRONYM)
         return translate(text.lower()).upper()
     return _convert_words(_rewrite_phrases(text))
 
@@ -489,7 +500,7 @@ def _rewrite_phrases(text: str) -> str:
 
 def _convert_words(text: str) -> str:
     """Convert each word with the context of its neighbours, then elide me, te, se."""
-    parts = re.split(r"(\w+(?:-\w+)*)", text)                      # separators at even indices, words at odd
+    parts = SPLIT_WORDS.split(text)                                  # separators at even indices, words at odd
     prev = None                          # index in parts of the previous word, when only spaces separate them
     prev_src = ""                        # that word in Portuguese, lowercased
     for i in range(1, len(parts), 2):
