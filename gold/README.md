@@ -41,7 +41,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 
 `external_respelled.tsv` holds 34 of the 36 rows of `external.tsv`, respelled into the 2025 norm. The respelling changes spelling only and keeps each speaker's words, word order and agreement. `note` keeps the published form. Two rows are left out: x006 has an unreadable word in its source, and x033 is a garbled copy of the saying in x022.
 
-`external_respelled_review.tsv` holds the verdicts of an independent review of every row against the Convenção, the Gramática and the dictionary: 28 OK, 2 FIX, 4 DOUBT. Both FIX rows were corrected. The DOUBT rows keep the speaker's published form where the norm does not require a change.
+`external_respelled_review.tsv` holds the verdicts of an AI review (Claude Opus 5.5), not a native speaker, of every row against the Convenção, the Gramática and the dictionary: 28 OK, 2 FIX, 4 DOUBT. Both FIX rows were corrected. The DOUBT rows keep the speaker's published form where the norm does not require a change. The set is not native-reviewed.
 
 ## native_todo.tsv
 
