@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2a3](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a3) (2026-12-08)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a2...1.0.2a3)
+
+**Merged pull requests:**
+
+- docs: name the AI reviewer of the respelled set [\#47](https://github.com/TigreGotico/pt2barranquenho/pull/47) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a2](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a1...1.0.2a2)
