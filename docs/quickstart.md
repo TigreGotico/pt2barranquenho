@@ -1,4 +1,11 @@
 # Quickstart
+<!-- agent-hint
+covers: how to install the package and call it from the shell and from Python
+source: pt2barranquenho/__init__.py:translate
+generated: no
+verify: python3 -c "from pt2barranquenho import translate as t; assert t('Os meus tios compraram pão.')=='Uh mê tiu compraron pãu.'; assert t('Eu sou {name}')=='Eu sô {name}'"
+see: api.md
+-->
 
 ## Install
 
@@ -46,4 +53,7 @@ translate("O PS e o PCP")        # 'U PS i u PCP'
 
 ## Browser demo
 
-The Hugging Face Space [TigreGotico/pt2barranquenho](https://huggingface.co/spaces/TigreGotico/pt2barranquenho) runs the same package in the browser with Pyodide. The page is `space/index.html` in this repository. It loads `pt2barranquenho/__init__.py` from the Space files, so a new version of the package needs a new upload of that file.
+The Hugging Face Space [TigreGotico/pt2barranquenho](https://huggingface.co/spaces/TigreGotico/pt2barranquenho) runs the same package in the browser with Pyodide. The page is `space/index.html` in this repository. It installs the newest prerelease of the package from PyPI when the page loads, and shows the version at the bottom of the page. Its five example sentences are rows of `gold/books.tsv`.
+
+---
+[Home](index.md) · [API →](api.md)

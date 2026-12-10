@@ -9,7 +9,7 @@ description = "Rule-based translator from European Portuguese to Barranquenho"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["barranquenho", "portuguese", "machine-translation", "rule-based", "minority-language"]
 classifiers = [

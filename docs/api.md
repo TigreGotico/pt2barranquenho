@@ -1,4 +1,11 @@
 # API
+<!-- agent-hint
+covers: what translate and word accept, return and leave unchanged
+source: pt2barranquenho/__init__.py:translate, word
+generated: no
+verify: python3 -c "from pt2barranquenho import translate as t, word as w; assert t('Estou a ver-te')=='Te tô bendu'; assert w('cantavam')=='cantabon'"
+see: how-it-works.md
+-->
 
 The package exports two functions and one command.
 
@@ -11,7 +18,7 @@ translate("Estou a ver-te")       # 'Te tô bendu'
 translate("Ainda hoje são amigos") # 'Inda oji sãu amigu'
 ```
 
-Give it one sentence or one line at a time. Several rules look at the neighbouring words in the same clause: the pronoun *se* against the conjunction *se*, the place of a clitic, the determiner before a noun whose gender changes, and the constructions on the [Constructions page](constructions.md). A text with many sentences works, but a rule never looks past a full stop, a semicolon, a colon, a question mark or an exclamation mark.
+Give it one sentence or one line at a time. Several rules look at the neighbouring words in the same clause: the pronoun *se* against the conjunction *se*, the place of a clitic, the determiner before a noun whose gender changes, and the constructions on the [Constructions page](constructions.md). A text with many sentences works, but a rule never looks past a full stop, a semicolon, a colon, a question mark or an exclamation mark. A text with several lines is translated line by line, so each line keeps its own case.
 
 **Case.** A capital at the start of a word stays (*Ontem* > *Onten*). A line in capitals is converted in lowercase and given back in capitals (*ÉS TU?* > *ERI TÚ?*).
 
@@ -41,4 +48,7 @@ word("três")       # 'trêh'
 
 ## Command `pt2barranquenho`
 
-The command reads standard input and prints `translate(line)` for each line, with the line's outer whitespace removed.
+The command reads standard input and prints `translate(line)` for each line. A line keeps its indentation and its trailing spaces. The package needs Python 3.10 or later.
+
+---
+[← Quickstart](quickstart.md) · [Home](index.md) · [How it works →](how-it-works.md)
