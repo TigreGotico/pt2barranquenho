@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2a4](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a4) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a3...1.0.2a4)
+
+**Merged pull requests:**
+
+- test: track docs/limits.md limits as strict xfails [\#48](https://github.com/TigreGotico/pt2barranquenho/pull/48) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a3](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a3) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a2...1.0.2a3)
