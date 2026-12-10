@@ -25,5 +25,5 @@ def test_limit_gostar_past_form():
 @pytest.mark.xfail(strict=True, reason="#43: the compound perfect outside a span of time depends on meaning")
 def test_limit_compound_perfect_without_time_span():
     # gold/books.tsv b320, Convenção 3.1 (c34): Aqui conheci muita gente > Aquí tenhu conhecidu muita genti
-    # Only the verb phrase: the output also has munta for muita, a separate defect.
+    # Only the verb phrase: the code writes munta, not the Convenção muita (rules/README.md, the muita row).
     assert "tenhu conhecidu" in translate("Aqui conheci muita gente")
