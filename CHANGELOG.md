@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2a5](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a5) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a4...1.0.2a5)
+
+**Merged pull requests:**
+
+- test: name the muita book difference in the limit test comment [\#51](https://github.com/TigreGotico/pt2barranquenho/pull/51) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a4](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a4) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a3...1.0.2a4)
