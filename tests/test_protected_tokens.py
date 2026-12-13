@@ -170,3 +170,12 @@ def test_many_colons_translate_in_linear_time():
     start = time.perf_counter()
     translate("a:" * 20000)
     assert time.perf_counter() - start < 0.5
+
+
+@pytest.mark.parametrize("text", ["Sapo.pt/noticias", "Github.com/a/b", "tel:+351912345678", "tel:912 345 678"])
+def test_capitalised_domain_and_phone_pass_through(text):
+    assert translate(text) == text
+
+
+def test_a_word_before_a_colon_and_digits_still_translates():
+    assert translate("Hora:10") == "Ora:10"

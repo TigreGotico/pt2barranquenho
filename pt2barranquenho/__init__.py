@@ -430,8 +430,9 @@ def _climb(aux: str, verb: str, pronoun: str) -> str:
 _END = r"[^\s.,;:!?)\]}'\"»…]"
 PROTECTED = re.compile(
     rf"(\b[A-Za-z][A-Za-z0-9+.-]*:(?://\S*|(?=\S{{0,100}}?(?:@|\.{_END})))\S*{_END}"  # any scheme: ftp://x, mailto:a@b
+    r"|\b(?:tel|sms|fax):\+?\d[\d ()-]*\d"  # phone: tel:+351 912 345 678
     rf"|www\.\S*{_END}"
-    rf"|(?<![\w@.-])(?:(?:(?![A-ZÀ-Þ])[\w-])+\.)+[a-z]{{2,}}(?::\d+)?/\S*{_END}"  # domain/path
+    rf"|(?<![\w@.-])(?:[\w-]+\.)+[a-z]{{2,}}(?::\d+)?/\S*{_END}"  # domain/path
     rf"|(?<![\w.])\d{{1,3}}(?:\.\d{{1,3}}){{3}}(?::\d+)?(?:/\S*{_END})?"  # IP[:port][/path]
     rf"|(?<![\w/.:-])/[\w.~+-]+(?:/[\w.~+-]+)+/?"  # POSIX absolute path
     rf"|(?<!\w)[A-Za-z]:\\\S*{_END}"  # Windows path
