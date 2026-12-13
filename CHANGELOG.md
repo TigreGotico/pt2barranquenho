@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3a4](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a4) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.3a3...1.0.3a4)
+
+**Merged pull requests:**
+
+- test: time only the protected-token regex on repeated colons [\#60](https://github.com/TigreGotico/pt2barranquenho/pull/60) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.3a3](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a3) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.3a2...1.0.3a3)
