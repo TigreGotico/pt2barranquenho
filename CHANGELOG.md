@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3a2](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a2) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.3a1...1.0.3a2)
+
+**Merged pull requests:**
+
+- docs: list every test file in the evaluation page [\#56](https://github.com/TigreGotico/pt2barranquenho/pull/56) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.3a1](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a5...1.0.3a1)
