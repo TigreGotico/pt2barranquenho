@@ -427,16 +427,19 @@ def _climb(aux: str, verb: str, pronoun: str) -> str:
 # URLs, e-mail addresses, file paths, @handles, #tags and slot-like tokens (vinte_e_um) stay as they are. A token ends on
 # a character that is not punctuation, so the sentence punctuation after it stays outside. A bare domain or a path
 # needs a slash, so a pair of words such as e/ou is not a token. A scheme without // needs an @ or a dot inside a word.
+# A scheme has at most 32 characters, and an address starts at the start of its run, so a long run of word characters
+# and dots is scanned once.
+# Trade-off: an address glued to the token before it loses its first part (#tag.ana@x.pt, ana@x.pt+joao@y.pt).
 _END = r"[^\s.,;:!?)\]}'\"»…]"
 PROTECTED = re.compile(
-    rf"(\b[A-Za-z][A-Za-z0-9+.-]*:(?://\S*|(?=\S{{0,100}}?(?:@|\.{_END})))\S*{_END}"  # any scheme: ftp://x, mailto:a@b
+    rf"(\b[A-Za-z][A-Za-z0-9+.-]{{0,31}}:(?://\S*|(?=\S{{0,100}}?(?:@|\.{_END})))\S*{_END}"  # any scheme: ftp://x, mailto:a@b
     r"|\b(?:tel|sms|fax):\+?\d[\d ()-]*\d"  # phone: tel:+351 912 345 678
     rf"|www\.\S*{_END}"
     rf"|(?<![\w@.-])(?:[\w-]+\.)+[a-z]{{2,}}(?::\d+)?/\S*{_END}"  # domain/path
     rf"|(?<![\w.])\d{{1,3}}(?:\.\d{{1,3}}){{3}}(?::\d+)?(?:/\S*{_END})?"  # IP[:port][/path]
     rf"|(?<![\w/.:-])/[\w.~+-]+(?:/[\w.~+-]+)+/?"  # POSIX absolute path
     rf"|(?<!\w)[A-Za-z]:\\\S*{_END}"  # Windows path
-    r"|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)[@#]\w+|\w+(?:_\w+)+)")
+    r"|(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)[@#]\w+|\w+(?:_\w+)+)")
 
 
 # In a line of capitals an acronym is not told from a word by its case. A run of consonants is not a Portuguese word, and
@@ -496,7 +499,7 @@ def _rewrite_phrases(text: str) -> str:
     text = re.sub(rf"\b({IR}) (\w+[aeiô]r)-({CLITIC_WORDS})\b", lambda m: _climb(m[1], "a " + m[2], m[3]), text,
                   flags=re.IGNORECASE)
     text = re.sub(rf"\b({IR}) (\w+[aeiô]r)\b", r"\1 a \2", text, flags=re.IGNORECASE)
-    text = re.sub(rf"(\w*)(\W*)\b({IR_PAST}) (\w+[aeiô]r)\b",
+    text = re.sub(rf"(?!(?<=\w)\w)(?!(?<=\W)\W)(\w*)(\W*)\b({IR_PAST}) (\w+[aeiô]r)\b",
                   lambda m: f"{m[1]}{m[2]}{m[3]} a {m[4]}" if not m[1] or m[1].lower() in IR_PAST_AFTER
                   or m[2].strip() else m[0], text, flags=re.IGNORECASE)
     # Convenção 2.7 prints ter que before an infinitive: a genti ten que tê fé.

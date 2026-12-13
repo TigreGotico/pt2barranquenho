@@ -46,7 +46,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 
 ## Tests
 
-`tests/` holds 13 files:
+`tests/` holds 14 files:
 
 | File | What it checks |
 | --- | --- |
@@ -62,6 +62,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 | `test_space.py` | the demo page installs the newest alpha, and its examples are rows of `gold/books.tsv` |
 | `test_native_sheet.py` | the filter that selects the sentences of `gold/native_todo.tsv`, and that the sheet holds the current output of the rules and no answer |
 | `test_limits.py` | each known limit of `docs/limits.md` that has a printed correct form; each stays an expected failure until the rules handle it |
+| `test_linear_time.py` | a text of 20000 short tokens translates in under one second |
 | `test_docs.py` | the file table on this page lists every file of `tests/`, and the count in the sentence above it is the number of those files |
 
 ```bash
