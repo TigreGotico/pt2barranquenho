@@ -107,3 +107,43 @@ def test_input_holding_every_private_use_character_of_the_bmp_survives():
 @pytest.mark.xfail(strict=True, reason="#43: a vowel acronym outside the ACRONYM list translates in a line of capitals")
 def test_vowel_acronym_outside_the_list_in_all_caps_line_unchanged():
     assert translate("O IVA") == "O IVA"
+
+
+@pytest.mark.parametrize("text", [
+    "ftp://exemplo.com/ação.zip",
+    "mailto:ana@exemplo.pt",
+    "file:///home/ana/história.md",
+    "exemplo.com/ação",
+    "192.168.0.1:8080/história",
+    "192.168.0.1",
+    "/home/ana/história.md",
+    r"C:\Users\Ana\história.md",
+])
+def test_address_and_path_forms_unchanged(text):
+    assert translate(text) == text
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("ftp://exemplo.com/ação.zip, mailto:ana@exemplo.pt.", "ftp://exemplo.com/ação.zip, mailto:ana@exemplo.pt."),
+    ("exemplo.com/ação e 192.168.0.1:8080/história", "exemplo.com/ação i 192.168.0.1:8080/história"),
+    ("Abre /home/ana/história.md e lê.", "Abri /home/ana/história.md i lê."),
+    (r"Abre C:\Users\Ana\história.md e lê.", r"Abri C:\Users\Ana\história.md i lê."),
+])
+def test_address_and_path_forms_in_a_sentence(text, expected):
+    assert translate(text) == expected
+
+
+def test_trailing_punctuation_stays_outside_the_token():
+    assert translate("Vê exemplo.com/ação, depois mailto:ana@exemplo.pt.") == \
+        "Bê exemplo.com/ação, dehpoi mailto:ana@exemplo.pt."
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Escolhe a ou b e/ou c.", "Ehcolhi a o b i/o c."),
+    ("Abre a casa e/ou o pão.", "Abri a casa i/o u pãu."),
+    ("Nota:isto fica.", "Nota:ihtu fica."),
+    ("São 10/12/2024 às 10:30.", "Sãu 10/12/2024 àh 10:30."),
+    ("O sim/não e o / de lado.", "U sin/nãu i u / de ladu."),
+])
+def test_slash_between_words_is_not_frozen(text, expected):
+    assert translate(text) == expected

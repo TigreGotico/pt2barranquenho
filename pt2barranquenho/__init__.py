@@ -424,8 +424,18 @@ def _climb(aux: str, verb: str, pronoun: str) -> str:
     return f"{pronoun} {aux} {verb}"
 
 
-# URLs, e-mail addresses, @handles, #tags and slot-like tokens (vinte_e_um) stay as they are.
-PROTECTED = re.compile(r"(https?://\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)[@#]\w+|\w+(?:_\w+)+)")
+# URLs, e-mail addresses, file paths, @handles, #tags and slot-like tokens (vinte_e_um) stay as they are. A token ends on
+# a character that is not punctuation, so the sentence punctuation after it stays outside. A bare domain or a path
+# needs a slash, so a pair of words such as e/ou is not a token.
+_END = r"[^\s.,;:!?)\]}'\"»…]"
+PROTECTED = re.compile(
+    rf"(\b[a-z][a-z0-9+.-]*:(?://|(?=\S*[@./\d+]))\S*{_END}"  # any scheme: ftp://x, mailto:a@b, file:///x
+    rf"|www\.\S*{_END}"
+    rf"|(?<![\w@.-])(?:[\w-]+\.)+[a-z]{{2,}}(?::\d+)?/\S*{_END}"  # domain/path
+    rf"|(?<![\w.])\d{{1,3}}(?:\.\d{{1,3}}){{3}}(?::\d+)?(?:/\S*{_END})?"  # IP[:port][/path]
+    rf"|(?<![\w/.:-])/[\w.~+-]+(?:/[\w.~+-]+)+/?"  # POSIX absolute path
+    rf"|(?<!\w)[A-Za-z]:\\\S*{_END}"  # Windows path
+    r"|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)[@#]\w+|\w+(?:_\w+)+)", re.IGNORECASE)
 
 
 # In a line of capitals an acronym is not told from a word by its case. A run of consonants is not a Portuguese word, and
