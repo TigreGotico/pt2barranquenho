@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3a1](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a5...1.0.3a1)
+
+**Merged pull requests:**
+
+- fix: pass any URL scheme, bare domain paths, IPs and file paths through unchanged [\#53](https://github.com/TigreGotico/pt2barranquenho/pull/53) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a5](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.2a5) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.2a4...1.0.2a5)
