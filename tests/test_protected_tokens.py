@@ -1,4 +1,5 @@
 """URLs, e-mail addresses, handles, tags and slot-like tokens pass through translate() unchanged."""
+import time
 import unicodedata
 
 import pytest
@@ -147,3 +148,25 @@ def test_trailing_punctuation_stays_outside_the_token():
 ])
 def test_slash_between_words_is_not_frozen(text, expected):
     assert translate(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Fica a nota:isto.", "Fica a nota:ihtu."),
+    ("Resposta:sim/não", "Rehpohta:sin/nãu"),
+    ("Hora:10", "Ora:10"),
+    ("ex.:1", "ex.:1"),
+    ("O Dr.Silva/Costa", "U Dr.Silba/Cohta"),
+])
+def test_colon_and_capitalised_dot_words_are_not_frozen(text, expected):
+    assert translate(text) == expected
+
+
+def test_scheme_forms_still_pass_through_after_the_colon_guard():
+    assert translate("mailto:ana@x.pt") == "mailto:ana@x.pt"
+    assert translate("ftp://x.pt/a") == "ftp://x.pt/a"
+
+
+def test_many_colons_translate_in_linear_time():
+    start = time.perf_counter()
+    translate("a:" * 20000)
+    assert time.perf_counter() - start < 0.5
