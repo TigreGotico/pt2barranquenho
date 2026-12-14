@@ -27,3 +27,10 @@ def test_limit_compound_perfect_without_time_span():
     # gold/books.tsv b320, Convenção 3.1 (c34): Aqui conheci muita gente > Aquí tenhu conhecidu muita genti
     # Only the verb phrase: the code writes munta, not the Convenção muita (rules/README.md, the muita row).
     assert "tenhu conhecidu" in translate("Aqui conheci muita gente")
+
+
+@pytest.mark.xfail(strict=True, reason="the Convenção 3.1 example writes muita where its rule 1.8.3 and the Gramática Tabela 9 write munta, #67")
+def test_limit_muita_in_the_convencao_example():
+    # gold/books.tsv b321, Convenção 3.1 (c34): Morria muita gente > Se morria muita genti
+    # The rule keeps munta: Convenção 1.8.3 "reduzido a [ũ], grafa-se com <-un>" and Gramática III 1.1.6, Tabela 9 (muntu, munta, muntuh, muntah).
+    assert translate("Morria muita gente") == "Se morria muita genti"

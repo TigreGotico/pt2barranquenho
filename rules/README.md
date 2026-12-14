@@ -50,7 +50,7 @@ The ledger cites the Convenção where the two books differ, because the Conven�
 | há | *ai* (3.1) | *hai* (III 1.2.5), *á* (the abê table) | *ai*. The Convenção 2.1 rule drops the etymological *h*. |
 | se, conjunction | *si* (1.1) | *se* in *se nãu te tibera bindu* (III 1.2.5.3) | *si* |
 | tu cantas | *tú labah*: the 2nd person keeps *-h* (2.1) | *tú canta* (IV 1.5) | *-h* |
-| muita | *muita genti* (3.1) | *munta* (III 1.1.6, Tabela 9) | *munta*. Convenção 1.8.3 writes the reduced [ũ] as *un*. |
+| muita | *muita genti* (3.1) | *munta* (III 1.1.6, Tabela 9) | *munta*. Convenção 1.8.3 writes the reduced [ũ] as *un*. Gold rows b320 and b321 print *muita* and are not in `passing.txt`; `tests/test_limits.py::test_limit_muita_in_the_convencao_example` records b321. |
 | hora | no example | *qualqué hora* (III 1.1.6) | *ora*, by the Convenção 2.1 *h* rule |
 | qual | *cual* (2.6) | *quà* (III 1.1.7, Tabela 10) | *cual* |
 | também | *tamén* (sound table) | *tambén* (III 1.1.2) | *tamén* |
