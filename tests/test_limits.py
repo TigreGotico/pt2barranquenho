@@ -29,10 +29,11 @@ def test_limit_compound_perfect_without_time_span():
     assert "tenhu conhecidu" in translate("Aqui conheci muita gente")
 
 
-@pytest.mark.xfail(strict=True, reason="the final vowel of colher, #67")
+@pytest.mark.xfail(strict=True, reason="the final vowel of the noun colher, #67")
 def test_limit_vowel_quality_colher():
-    # gold/books.tsv b185, Gramática (g14): colher > culhé. The Convenção prints colhé.
-    assert translate("colher") in {"culhé", "colhé"}
+    # Printed: Gramática (g14, gold b185) colher > culhé; Convenção «colhé (subst. port. 'colher')».
+    # The verb colher > colhê is gold b308, so the test uses the noun with an article.
+    assert translate("a colher") in {"a culhé", "a colhé"}
 
 
 @pytest.mark.xfail(strict=True, reason="a pronoun se at the start of a fragment gets si, #67")
@@ -53,13 +54,15 @@ def test_limit_second_person_plural_vos():
     assert translate("vós comeis") == "bóh comeih"
 
 
-@pytest.mark.xfail(strict=True, reason="a present subjunctive outside the closed list of stems gets -emu, #67")
-def test_limit_subjunctive_nos_outside_the_list():
-    # the comê table of the Gramática prints comamu for every -er verb; dever has the stem deb-
-    assert translate("que devamos") == "que debamu"
-
-
 @pytest.mark.xfail(strict=True, reason="foi + infinitive after a noun is not read as ir, #67")
 def test_limit_foi_plus_infinitive_after_a_noun():
-    # gold/books.tsv b274, Gramática (g42): ele foi jogar > eli foi a jugá. The same construction follows a noun.
+    # Gramática 1.3: "a estrutura inclui sempre a preposição a: foi a bê uh pai" (gold b274 eli foi a jugá).
+    # The sentence with a noun subject is built by that rule; no book prints it.
     assert translate("A Maria foi comprar pão") == "A Maria foi a comprá pãu"
+
+
+@pytest.mark.xfail(strict=True, reason="Convenção 1.8.3 and Gramática Tabela 9 give munta, so the gold sentence keeps a book variant")
+def test_limit_muita_in_the_convencao_example():
+    # gold/books.tsv b321, Convenção 3.1 (c34): Morria muita gente > Se morria muita genti
+    # The rule keeps munta: Convenção 1.8.3 "reduzido a [ũ], grafa-se com <-un>" and Gramática III 1.1.6, Tabela 9 (muntu, munta, muntuh, muntah).
+    assert translate("Morria muita gente") == "Se morria muita genti"

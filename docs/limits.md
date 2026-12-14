@@ -32,7 +32,7 @@ translate("a minha macieira")  # 'a minha maçanêru': minha stays, only the det
 - The 2nd person singular keeps its *-h* only after *tú* or *te*, and in the irregular forms no noun shares (*ehtáh*, *tinhah*). Without the pronoun, *comes* and *come* look alike to the rules. *eras*, *foras* and *estavas* need *tú* too, because *eras* and *foras* are also nouns. Test: `tests/test_limits.py::test_limit_second_person_without_pronoun`.
 - The 2nd person plural (*vós*) is not translated. Portuguese from Portugal uses *vocês* in its place, and the tables print the *vós* forms with variants. Test: `tests/test_limits.py::test_limit_second_person_plural_vos`.
 - `tests/test_paradigms.py` checks every person the Gramática tables print for *amá*, *comê*, *partí*, *sê*, *ehtá*, *abê* and *tê*, except the forms where the books disagree. `tests/test_closed_classes.py` does the same for the pronoun, possessive, demonstrative, relative, indefinite and numeral tables. The forms where the books disagree have no test. Issue: #65.
-- *-amos* becomes *-emu*, except in the present subjunctive of the verbs in a closed list of stems (*comamu*, *partamu*). A subjunctive outside the list gets *-emu*. Test: `tests/test_limits.py::test_limit_subjunctive_nos_outside_the_list`.
+- *-amos* becomes *-emu*, except in the present subjunctive of the verbs in a closed list of stems (*comamu*, *partamu*). A subjunctive outside the list gets *-emu*. Issue: #70.
 - *foi*, *foram* + infinitive count as *ir* only at the start of a clause or after a subject pronoun or an adverb, because they are also forms of *ser*. Test: `tests/test_limits.py::test_limit_foi_plus_infinitive_after_a_noun`.
 - No native speaker has reviewed the output. Issue: #66.
 
