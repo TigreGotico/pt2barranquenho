@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3a5](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a5) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.3a4...1.0.3a5)
+
+**Merged pull requests:**
+
+- test: record gold row b321 as a known difference between the books [\#69](https://github.com/TigreGotico/pt2barranquenho/pull/69) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.3a4](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a4) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.3a3...1.0.3a4)
