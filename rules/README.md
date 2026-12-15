@@ -35,8 +35,8 @@ Some rules come from Portuguese grammar, not from the books, and the code commen
 - `GOSTAR`, `LIKER` and `NOUN_BEFORE` decide when *gosto* is the verb and who likes. At the start of a clause, *gostava* and *gostaria* take the polite 1st person of pt-PT; after a noun, the 3rd person.
 - The *faz* + time rule needs an amount (*faz vinte anos*) that ends the phrase or opens a *que* clause, because *faz anos o João*, *faz bom tempo* and *faz duas horas de ginástica* are a birthday, the weather and a habit.
 - `_ongoing_perfect` rewrites only singular preterites next to *hoje* or *este ano*, up to a comma or a subordinate clause. It skips a clause dated with *ontem*, *há* + time or a year, a word after an article, and the *-arei*, *-erei*, *-irei* and *-orei* forms, which can be futures.
-- `COLHER_DETERMINERS` and the article rule of `_convert_words` tell the noun *colher* (*colhé*) from the verb (*colhê*): the spelling is the same, and pt-PT shows the noun by its determiner.
-- A text of *se* and one more word is a pronoun, because a conjunction needs a clause (*se usavam*, Gramática III 1.1.2).
+- `COLHER_DETERMINERS` and the article rule of `_convert_words` tell the noun *colher* (*colhé*) from the verb (*colhê*): the spelling is the same, and pt-PT shows the noun by its determiner. The article *a* counts at the start of a clause and after *com*, because after *de* or *para* it can be the object pronoun.
+- `AVAM_FROM_VOWEL` finds an imperfect in *-ava* or *-avam* that starts with a vowel. A text of *se* and one such form is the pronoun before a verb (*se usavam*, Gramática III 1.1.2, which prints the elision of *se* before a vowel verb). Elsewhere a clause-initial *se* is *si*.
 - The 2pl forms of the present indicative in `CLOSED` are the standard pt-PT *vós* forms of the seven verbs; the Gramática tables print the Barranquenho side only.
 - `OPEN_R` lists the words whose final stressed *e* or *o* is open in pt-PT (*mulhé*, *melhó*). The Portuguese spelling does not show the quality.
 

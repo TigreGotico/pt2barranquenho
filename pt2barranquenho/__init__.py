@@ -135,7 +135,11 @@ KEEP_L = {"mal", "tal", "qual"}
 # colhê (the verb), Convenção 1.2; aquela mulhé, Gramática III 1.1.4. A final -er or -or is closed elsewhere.
 OPEN_R = {"mulher", "talher", "melhor", "pior", "maior", "menor", "suor", "redor"}
 # Portuguese: the words that make colher a noun, because the verb is colhê and the noun is colhé (Convenção 1.2).
-# The article a is also a preposition, so it counts only at the start of a clause or after another preposition.
+# The article a is also a preposition and an object pronoun (para a colher, de a colher), so it counts only at the
+# start of a clause and after com.
+# Portuguese: an imperfect in -ava or -avam that starts with a vowel is a verb, so a text of se and one such form is
+# the pronoun before the verb (se usavam, Gramática III 1.1.2).
+AVAM_FROM_VOWEL = re.compile(r"^[aeiouáéíóúâêô]\w+avam?$")
 COLHER_DETERMINERS = {"uma", "esta", "essa", "aquela", "minha", "tua", "sua", "nossa", "vossa", "cada", "outra", "da",
                       "na", "pela", "numa", "desta", "dessa", "daquela", "nesta", "nessa", "naquela", "duma"}
 VINTE = {"um": "un", "uma": "uma", "dois": "doi", "duas": "dua", "três": "tré", "quatro": "cuatru", "cinco": "cincu",
@@ -560,11 +564,11 @@ def _convert_words(text: str) -> str:
             if prev is not None and prev_src not in PROCLISIS and not QUESTION_VERBS.match(prev_src) and \
                     next_src not in CONJUNCTION_NEXT and not SUBJUNCTIVE.search(next_src):
                 res = "se"                                              # Convenção 1.1: i se paraba
-            elif i == 1 and not parts[0].strip() and next_src and next_src not in CONJUNCTION_NEXT \
-                    and not SUBJUNCTIVE.search(next_src) and not "".join(parts[i + 3:]).strip(" .!?…"):
-                res = "se"      # Gramática III 1.1.2: s'usabon. A conjunction needs a clause, so se + one word is a pronoun
+            elif i == 1 and not parts[0].strip() and AVAM_FROM_VOWEL.match(next_src) \
+                    and not "".join(parts[i + 3:]).strip(" .!?…"):
+                res = "se"      # Gramática III 1.1.2: s'usabon, the elision before a verb that starts with a vowel
         elif low == "colher" and (before in COLHER_DETERMINERS or before == "a" and (
-                not before_prev or before_prev in PREPOSITIONS - {"a"})):
+                not before_prev or before_prev == "com")):
             res = "colhé"                                               # Convenção 1.2: the noun, not the verb colhê
         elif low in TONIC_POSSESSIVE and before and (not next_src or next_src in CLOSED):
             res = TONIC_POSSESSIVE[low][:-1] if before.endswith("h") and low.endswith("s") else TONIC_POSSESSIVE[low]
