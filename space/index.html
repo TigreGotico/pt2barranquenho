@@ -52,20 +52,18 @@
   </div>
   <button id="go" disabled>Converter</button><span id="status" role="status">A carregar…</span>
   <div class="examples" id="examples"><strong>Exemplos</strong><br></div>
-  <footer>Code, rules and tests:
+  <p class="source">Exemplos da <i>Convenção Ortográfica do Barranquenho</i> (2025, PDF p. 30, 34) e da <i>Gramática Básica de Barranquenho</i> (2025, PDF p. 24, 42, 43).</p>
+  <footer><span id="version"></span> · Code, rules and tests:
     <a href="https://github.com/TigreGotico/pt2barranquenho">TigreGotico/pt2barranquenho</a> (Apache-2.0).</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
 const EXAMPLES = [
-  "A minha mãe disse-me que o leite estava frio.",
-  "Ontem fomos à feira e comprámos três quilos de feijão.",
-  "Não consigo encontrar nenhum alarme.",
-  "O tempo amanhã vai estar nublado com aguaceiros.",
-  "Eu não gosto do mar.",
-  "Hoje cheguei tarde e ele saiu.",
-  "Faz vinte anos que vivo em Barrancos.",
-  "Lembra-me de comprar pão às cinco horas.",
+  "se o senhor quer ir caçar connosco",
+  "onde comeu o pinhonate de que tanto gostava",
+  "e caiu para dentro da panela",
+  "vou passar o Natal com ela",
+  "aqui casaram as minhas filhas",
 ];
 const src = document.getElementById("src"), out = document.getElementById("out");
 const go = document.getElementById("go"), status = document.getElementById("status");
@@ -87,12 +85,10 @@ src.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.
 (async () => {
   try {
     const pyodide = await loadPyodide();
-    pyodide.FS.mkdir("pt2barranquenho");
-    for (const name of ["__init__.py", "version.py"]) {
-      const code = await (await fetch(`pt2barranquenho/${name}`)).text();
-      pyodide.FS.writeFile(`pt2barranquenho/${name}`, code);
-    }
-    pyodide.runPython("import sys; sys.path.insert(0, '.')");
+    await pyodide.loadPackage("micropip");
+    await pyodide.pyimport("micropip").install.callKwargs("pt2barranquenho", {pre: true});
+    const version = pyodide.runPython("from importlib.metadata import version; version('pt2barranquenho')");
+    document.getElementById("version").textContent = "pt2barranquenho " + version;
     translate = pyodide.pyimport("pt2barranquenho").translate;
     go.disabled = false;
     status.textContent = "";

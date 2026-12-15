@@ -47,12 +47,12 @@ CLOSED = {
     "quanto": "quantu", "quanta": "quanta", "quantos": "quantuh", "quantas": "quantah", "quais": "quaih",
     # qual keeps its -l and takes cu, Convenção 2.6 (mal, tal, cual); the Gramática tables print quà.
     "qual": "cual",
-    # Numerals, Gramática III 1.1.8.
     # outrem is oxytone: otrén, Gramática III 1.1.6.
     "outrem": "otrén",
     # Nouns in -or with an open final vowel, which the Portuguese spelling does not show: caló, Gramática II 2;
     # capela-mó, Convenção Aplicação.
     "calor": "caló", "mor": "mó",
+    # Numerals, Gramática III 1.1.8.
     "dois": "doih", "duas": "duah", "três": "trêh", "seis": "seih", "dez": "déh", "dezasseis": "dezassei",
     "dezassete": "dezasseti",
     # Prepositions and conjunctions, Gramática III 1.2.6; e > i, Convenção 1.3; ou > o, Convenção 1.7; por > pur,
@@ -76,6 +76,10 @@ CLOSED = {
     "estivesses": "ehtibessih", "houvesses": "obessih", "tiveras": "tiberah", "estiveras": "ehtiberah",
     "houveras": "oberah", "fores": "forih", "tiveres": "tiberih", "estiveres": "ehtiberih", "houveres": "oberih",
     "serias": "seriah", "terias": "teriah", "estarias": "ehtariah", "haverias": "aberiah",
+    # The 2pl of the present indicative in the same tables, Gramática III 1.2.5.4. pt-PT forms are the standard
+    # vós forms of amar, comer, partir, ser, estar, haver and ter.
+    "amais": "amaih", "comeis": "comeih", "partis": "partíh", "sois": "soih", "estais": "ehtaih", "haveis": "abeih",
+    "tendes": "tendih",
 }
 # Object pronouns before the verb, Gramática IV 1.1, in their Gramática III 1.1.2 forms.
 CLITICS = {"me": "me", "te": "te", "se": "se", "lhe": "le", "lhes": "leh", "nos": "nuh", "vos": "buh", "o": "u",
@@ -130,6 +134,14 @@ KEEP_L = {"mal", "tal", "qual"}
 # Words whose stressed final e or o before -r is open in pt-PT. The spelling marks the quality: colhé (the noun) beside
 # colhê (the verb), Convenção 1.2; aquela mulhé, Gramática III 1.1.4. A final -er or -or is closed elsewhere.
 OPEN_R = {"mulher", "talher", "melhor", "pior", "maior", "menor", "suor", "redor"}
+# Portuguese: the words that make colher a noun, because the verb is colhê and the noun is colhé (Convenção 1.2).
+# The article a is also a preposition and an object pronoun (para a colher, de a colher), so it counts only at the
+# start of a clause and after com.
+COLHER_DETERMINERS = {"uma", "esta", "essa", "aquela", "minha", "tua", "sua", "nossa", "vossa", "cada", "outra", "da",
+                      "na", "pela", "numa", "desta", "dessa", "daquela", "nesta", "nessa", "naquela", "duma"}
+# Portuguese: an imperfect in -ava or -avam that starts with a vowel is a verb, so a text of se and one such form is
+# the pronoun before the verb (se usavam, Gramática III 1.1.2).
+AVAM_FROM_VOWEL = re.compile(r"^[aeiouáéíóúâêô]\w+avam?$")
 VINTE = {"um": "un", "uma": "uma", "dois": "doi", "duas": "dua", "três": "tré", "quatro": "cuatru", "cinco": "cincu",
          "seis": "sei", "sete": "seti", "oito": "oitu", "nove": "nobi"}
 CLOSED.update({f"vinte_e_{pt}": "binti" + barr for pt, barr in VINTE.items()})
@@ -178,34 +190,34 @@ STRONG_FUTURE = re.compile(r"^(?:(?:es)?tiv|houv|fiz|pud|quis|diss|soub|troux|pu
 SUBJUNCTIVE = re.compile(r"(?:ss(?:e|es|em|emos)|[aeiô]r|[aeiô]res|[aeiô]rem|[aeiô]rmos)$")
 
 
-def strip_accents(s: str) -> str:
+def _strip_accents(s: str) -> str:
     """Remove the acute and circumflex accents."""
     return unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", s) if c not in "́̂"))
 
 
-def singular(w: str) -> str:
+def _singular(w: str) -> str:
     """Portuguese: the singular of a regular plural noun (seixos, amendoins, javalis), or the word itself."""
     if w.endswith("ns"):
         return w[:-2] + "m"
     return w[:-1] if w.endswith("s") and w[:-1] in NOUNS else w
 
 
-def second_singular(pt: str, barr: str) -> bool:
+def _second_singular(pt: str, barr: str) -> bool:
     """Portuguese: whether a verb after tu or te is a 2sg form that lost its -s. A final nasal takes no -h: tú ten,
     Gramática III 1.2.5.4."""
     return pt.endswith("s") and not pt.endswith("mos") and pt not in CLOSED and not barr.endswith(("h", "n"))
 
 
-def nuclei(w: str) -> list[re.Match]:
+def _nuclei(w: str) -> list[re.Match]:
     """Portuguese: syllable nuclei. A vowel takes an optional falling glide (pai, céu, mãe); a hiatus counts twice
     (frio, tios); the u of que, gui is not a vowel."""
     w = re.sub(r"(?<=[qg])u(?=[eiéíê])", "_", w)
     return list(re.finditer(f"ão|ãe|õe|ãi|õi|[aeoáéóâêôàèãõ][iu](?![{VOWELS}])|[{VOWELS}]", w))
 
 
-def stressed_nucleus(w: str) -> tuple[int, list[re.Match]]:
+def _stressed_nucleus(w: str) -> tuple[int, list[re.Match]]:
     """Portuguese: the index of the stressed nucleus by the accent rules, and the nuclei."""
-    ns = nuclei(w)
+    ns = _nuclei(w)
     for i, n in enumerate(ns):
         if any(c in ACCENTED for c in n.group()) and n.group()[0] not in "ãõ":
             return i, ns
@@ -226,7 +238,7 @@ def word(w: str) -> str:
     if not re.search(f"[{VOWELS}]", w):
         return w
     orig = w
-    stress, groups = stressed_nucleus(w)
+    stress, groups = _stressed_nucleus(w)
     final_stress = stress == len(groups) - 1
     mono = len(groups) == 1
     w = w.removeprefix("h")                                          # Convenção 2.1: omen
@@ -258,7 +270,7 @@ def word(w: str) -> str:
     # Convenção 1.7: a final stressed ou is ô in verbs (se labô); Convenção 1.4: elsewhere it is o (choriçu).
     w = re.sub(r"ou", "ô" if final_stress and w.endswith("ou") else "o", w)
     w = re.sub(r"ei(?=[aou]s?$)", "ê", w)                            # Convenção 1.7: idêa, rechêu
-    now = nuclei(w)
+    now = _nuclei(w)
     if len(now) == len(groups) and now[stress].group().startswith("ei"):
         w = w[:now[stress].start()] + "ê" + w[now[stress].start() + 2:]   # Convenção 1.7: primêra
     w = w.replace("ei", "e")                                         # Convenção 1.8.3: fejãu
@@ -272,9 +284,9 @@ def word(w: str) -> str:
     elif m and not final_stress and (m.group(1) in "ae" and m.group(2) in "lr" or m.groups() == ("o", "r")):
         # Convenção 1.1 and Convenção 4: an unstressed open final vowel before a lost -l or -r takes the grave
         # accent, and it carries no other accent (açucà, amabè, Bitò).
-        w = strip_accents(w[:m.start()]) + {"a": "à", "e": "è", "o": "ò"}[m.group(1)]
+        w = _strip_accents(w[:m.start()]) + {"a": "à", "e": "è", "o": "ò"}[m.group(1)]
     elif not final_stress and w.endswith("il"):
-        w = strip_accents(w[:-1])                                    # Gramática III 1.2.3: difici
+        w = _strip_accents(w[:-1])                                    # Gramática III 1.2.3: difici
     w = re.sub(f"n?[sz](?=[^{VOWELS}s])", "h", w)                    # Convenção 2.1: Lihboa, ihtrumentu
     if w.endswith(("s", "z")):
         if mono and (w.endswith("z") or any(c in ACCENTED for c in w)) or orig.endswith("rás") and not orig.endswith("trás"):
@@ -323,7 +335,7 @@ NOUN_BEFORE = PREPOSITIONS | {"o", "um", "este", "esse", "aquele", "meu", "teu",
                               "têm", "tinha", "ter", "dá", "dar"}
 
 
-def without_de(m: re.Match) -> str:
+def _without_de(m: re.Match) -> str:
     """Portuguese: a finite form of gostar rewritten as the dative construction (gosto de > me gosta)."""
     subject, negation, verb, adverb, liked = m.groups()
     before = re.search(r"(?<![\w-])(\w*)\s*$", m.string[:m.start()])[1].lower()     # the word just before, if any
@@ -353,9 +365,9 @@ IRREGULAR_PRETERITE = {"fiz": ("tenho", "feito"), "fez": ("tem", "feito"), "vi":
                        "veio": ("tem", "vindo"), "tive": ("tenho", "tido"), "teve": ("tem", "tido"),
                        "estive": ("tenho", "estado"), "esteve": ("tem", "estado"), "escrevi": ("tenho", "escrito"),
                        "escreveu": ("tem", "escrito"), "abri": ("tenho", "aberto"), "abriu": ("tem", "aberto"),
-                       "li": ("tenho", "lido"), "leu": ("tem", "lido")}
-IRREGULAR_PRETERITE.update({"descobri": ("tenho", "descoberto"), "descobriu": ("tem", "descoberto"),
-                            "cobri": ("tenho", "coberto"), "cobriu": ("tem", "coberto")})
+                       "li": ("tenho", "lido"), "leu": ("tem", "lido"),
+                       "descobri": ("tenho", "descoberto"), "descobriu": ("tem", "descoberto"),
+                       "cobri": ("tenho", "coberto"), "cobriu": ("tem", "coberto")}
 # -arei, -erei, -irei and -orei are left out: they are also the 1sg future (farei, comprarei), so a preterite such as parei
 # stays as it is.
 REGULAR_PRETERITE = re.compile(r"^(\w*[aeiou]\w*?)((?<![aeio]r)ei|ou|(?<=[cdtnsrlmvgbp])i|eu|iu)$")
@@ -363,7 +375,7 @@ NOT_PRETERITE = {"aqui", "ali", "daqui", "dali", "sei", "hei", "lei", "rei", "so
                  "europeu", "liceu", "judeu", "ateu", "coliseu", "apogeu", "teu", "seu", "meu"}
 
 
-def perfect(m: re.Match) -> str:
+def _perfect(m: re.Match) -> str:
     """Portuguese: a 1st or 3rd person singular preterite rewritten as ter + participle (comprei > tenho comprado)."""
     verb, clitic = m[1], m[2] or ""
     low = verb.lower()
@@ -371,7 +383,7 @@ def perfect(m: re.Match) -> str:
         return m[0]                                                  # a name: Henri; a noun: um colibri
     if low in IRREGULAR_PRETERITE:
         aux, participle = IRREGULAR_PRETERITE[low]
-    elif low not in NOT_PRETERITE | NOUNS.keys() and not any(c in ACCENTED for c in low) and \
+    elif low not in NOT_PRETERITE and low not in NOUNS and not any(c in ACCENTED for c in low) and \
             (form := REGULAR_PRETERITE.match(low)):
         stem, ending = form.groups()
         if ending in ("ei", "ou"):
@@ -385,7 +397,7 @@ def perfect(m: re.Match) -> str:
     return f"{aux}{clitic} {participle}"
 
 
-def ongoing_perfect(clause: str) -> str:
+def _ongoing_perfect(clause: str) -> str:
     """Portuguese: the preterites next to hoje or este ano (the word before, the words after up to a subordinate
     clause) as ter + participle."""
     m = ONGOING.search(clause)
@@ -399,46 +411,107 @@ def ongoing_perfect(clause: str) -> str:
         re.match(rf"\w+(?:ei|ou)\b|(?:{'|'.join(IRREGULAR_PRETERITE)})\b", span, re.IGNORECASE)
     if first:
         span = span[0].lower() + span[1:]                            # Acordei hoje: a verb; Romeu hoje: a name
-    span = re.sub(r"\b(\w+)(-(?:me|te|se|nos|vos|lhe|lhes|o|a|os|as))?\b(?!-)", perfect, span)
+    span = re.sub(r"\b(\w+)(-(?:me|te|se|nos|vos|lhe|lhes|o|a|os|as))?\b(?!-)", _perfect, span)
     return clause[:start] + (span[0].upper() + span[1:] if first else span) + clause[end:]
+
+
+# "de" before que or quem and a gostar form: translate() drops it.
+DE_QUE_GOSTAR = re.compile(r"(?<!certeza )(?<!ideia )(?<!medo )(?<!facto )(?<!receio )\b([Dd])e (que|quem) ((?:\w+ ){0,2})"
+                           r"(?=(gost\w*)(?!\s+(?:muito\s+)?d))")
+# Impersonal faz + an amount of time takes haver, Convenção 3.1: poih, que ai binti anu. After a subject, faz is
+# fazer (u Joãu fah trinta anu). The span of time ends the phrase or opens a que clause; otherwise faz is the
+# weather, a birthday or a habit (faz um dia lindo, faz anos o João, faz duas horas de ginástica).
+FAZ_TIME = re.compile(r"(^|[^\w\s]\s*|\b(?:que|pois|já|e|mas|porque|quase|agora|hoje|ainda)\s+)([Ff])az "
+                      r"(?=(?:(?:já|quase|cerca de|mais de|menos de|uns|umas) )?(?:\d+|um|uma|meia|dois|duas|três|quatro|"
+                      r"cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|cem|muit[oa]s?|"
+                      r"pouc[oa]s?|algu(?:m|ns)|algumas|vári[oa]s|bastantes?|tant[oa]s?|mais|menos) (?:\w+ )?"
+                      r"(?:anos?|mês|meses|semanas?|dias?|horas?|minutos?|tempo)\b"
+                      r"(?=\s*(?:$|[^\w\s]|que\b|desde\b|atrás\b|e\b))|anos que\b)", re.IGNORECASE)
+
+
+def _climb(aux: str, verb: str, pronoun: str) -> str:
+    """Put the pronoun of an infinitive before its auxiliary."""
+    if aux[0].isupper():
+        aux, pronoun = aux[0].lower() + aux[1:], pronoun.capitalize()
+    return f"{pronoun} {aux} {verb}"
+
+
+# URLs, e-mail addresses, file paths, @handles, #tags and slot-like tokens (vinte_e_um) stay as they are. A token ends on
+# a character that is not punctuation, so the sentence punctuation after it stays outside. A bare domain or a path
+# needs a slash, so a pair of words such as e/ou is not a token. A scheme without // needs an @ or a dot inside a word.
+# A scheme has at most 32 characters, and an address starts at the start of its run, so a long run of word characters
+# and dots is scanned once.
+# Trade-off: an address glued to the token before it loses its first part (#tag.ana@x.pt, ana@x.pt+joao@y.pt).
+_END = r"[^\s.,;:!?)\]}'\"»…]"
+PROTECTED = re.compile(
+    rf"(\b[A-Za-z][A-Za-z0-9+.-]{{0,31}}:(?://\S*|(?=\S{{0,100}}?(?:@|\.{_END})))\S*{_END}"  # any scheme: ftp://x, mailto:a@b
+    r"|\b(?:tel|sms|fax):\+?\d[\d ()-]*\d"  # phone: tel:+351 912 345 678
+    rf"|www\.\S*{_END}"
+    rf"|(?<![\w@.-])(?:[\w-]+\.)+[a-z]{{2,}}(?::\d+)?/\S*{_END}"  # domain/path
+    rf"|(?<![\w.])\d{{1,3}}(?:\.\d{{1,3}}){{3}}(?::\d+)?(?:/\S*{_END})?"  # IP[:port][/path]
+    rf"|(?<![\w/.:-])/[\w.~+-]+(?:/[\w.~+-]+)+/?"  # POSIX absolute path
+    rf"|(?<!\w)[A-Za-z]:\\\S*{_END}"  # Windows path
+    r"|(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)[@#]\w+|\w+(?:_\w+)+)")
+
+
+# In a line of capitals an acronym is not told from a word by its case. A run of consonants is not a Portuguese word, and
+# the others are the common acronyms with vowels. In mixed-case text every capitals word passes without this list.
+ACRONYM = re.compile(r"\b(?:[B-DF-HJ-NP-TV-Z]{2,}|ONU|OMS|OTAN|NATO|EUA|UE|OCDE|UEFA|FIFA|UNESCO|UNICEF)\b")
+
+
+# A mask counts as a word, so the words around a protected token keep their context.
+MASK_CHARS = r"\w\ue000-\uf8ff\U000f0000-\U000ffffd\U00100000-\U0010fffd"
+SPLIT_WORDS = re.compile(rf"([{MASK_CHARS}]+(?:-[{MASK_CHARS}]+)*)")
+
+
+def _through(text: str, pattern: re.Pattern) -> str:
+    """Translate the text around each match of the pattern and put the matches back as they are.
+
+    A mask is a private-use character that the text does not hold, followed by one that numbers the match, so no input
+    can equal a mask. Each mask keeps the place of its match among the words around it.
+    """
+    found = pattern.findall(text)
+    sentinel = next(chr(c) for c in (*range(0xE000, 0xF900), *range(0x100000, 0x10FFFE)) if chr(c) not in text)
+    masks = [sentinel + chr(0xF0000 + n) for n in range(len(found))]
+    masked = iter(masks)
+    out = translate(pattern.sub(lambda m: next(masked), text))
+    for mask, original in zip(masks, found):
+        out = out.replace(mask, original)
+    return out
 
 
 def translate(text: str) -> str:
     """Translate pt-PT text to Barranquenho, one sentence or line at a time. Spacing and punctuation are kept."""
+    if "\n" in text:
+        return "\n".join(translate(line) for line in text.split("\n"))
+    if PROTECTED.search(text):
+        return _through(text, PROTECTED)
     if text.isupper():
+        if ACRONYM.search(text):
+            return _through(text, ACRONYM)
         return translate(text.lower()).upper()
+    return _convert_words(_rewrite_phrases(text))
+
+
+def _rewrite_phrases(text: str) -> str:
+    """Apply the sentence-level constructions to the Portuguese text, in order."""
     # de que ... gostava: the relative clause speaks of someone else, so the ambiguous form takes lhe.
-    text = re.sub(r"(?<!certeza )(?<!ideia )(?<!medo )(?<!facto )(?<!receio )\b([Dd])e (que|quem) ((?:\w+ ){0,2})"
-                  r"(?=(gost\w*)(?!\s+(?:muito\s+)?d))",
-                  lambda m: (m[2][0].upper() + m[2][1:] if m[1] == "D" else m[2]) + " " + m[3] +
-                  ("lhe " if m[4].lower() in ("gostava", "gostaria") and not LIKER.keys() & set(m[3].lower().split())
-                   else ""), text)
-    text = GOSTAR_PHRASE.sub(without_de, text)
-    text = "".join(ongoing_perfect(clause) for clause in re.split(r"([.;:!?]+)", text))
-    # Impersonal faz + an amount of time takes haver, Convenção 3.1: poih, que ai binti anu. After a subject, faz is
-    # fazer (u Joãu fah trinta anu). The span of time ends the phrase or opens a que clause; otherwise faz is the
-    # weather, a birthday or a habit (faz um dia lindo, faz anos o João, faz duas horas de ginástica).
-    text = re.sub(r"(^|[^\w\s]\s*|\b(?:que|pois|já|e|mas|porque|quase|agora|hoje|ainda)\s+)([Ff])az "
-                  r"(?=(?:(?:já|quase|cerca de|mais de|menos de|uns|umas) )?(?:\d+|um|uma|meia|dois|duas|três|quatro|"
-                  r"cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|cem|muit[oa]s?|"
-                  r"pouc[oa]s?|algu(?:m|ns)|algumas|vári[oa]s|bastantes?|tant[oa]s?|mais|menos) (?:\w+ )?"
-                  r"(?:anos?|mês|meses|semanas?|dias?|horas?|minutos?|tempo)\b"
-                  r"(?=\s*(?:$|[^\w\s]|que\b|desde\b|atrás\b|e\b))|anos que\b)",
-                  lambda m: m[1] + ("H" if m[2] == "F" else "h") + "á ", text, flags=re.IGNORECASE)
+    text = DE_QUE_GOSTAR.sub(
+        lambda m: (m[2][0].upper() + m[2][1:] if m[1] == "D" else m[2]) + " " + m[3] +
+        ("lhe " if m[4].lower() in ("gostava", "gostaria") and not LIKER.keys() & set(m[3].lower().split()) else ""),
+        text)
+    text = GOSTAR_PHRASE.sub(_without_de, text)
+    text = "".join(_ongoing_perfect(clause) for clause in re.split(r"([.;:!?]+)", text))
+    text = FAZ_TIME.sub(lambda m: m[1] + ("H" if m[2] == "F" else "h") + "á ", text)
     # Periphrases, Gramática IV 1.3 and Convenção 3.1. A pronoun on the infinitive climbs before the auxiliary
     # (me bô a labá, nuh ehtá bendu); estar a + infinitive takes the gerund; ir + infinitive takes a (bô a fazê).
-    def climb(aux: str, verb: str, pronoun: str) -> str:
-        if aux[0].isupper():
-            aux, pronoun = aux[0].lower() + aux[1:], pronoun.capitalize()
-        return f"{pronoun} {aux} {verb}"
-
-    text = re.sub(rf"\b({ESTAR} a) (\w+[aei]r)-({CLITIC_WORDS})\b", lambda m: climb(m[1], m[2], m[3]), text,
+    text = re.sub(rf"\b({ESTAR} a) (\w+[aei]r)-({CLITIC_WORDS})\b", lambda m: _climb(m[1], m[2], m[3]), text,
                   flags=re.IGNORECASE)
     text = re.sub(rf"\b({ESTAR}(?:-\w+)?) a (\w+?)([aei])r\b", r"\1 \2\3ndo", text, flags=re.IGNORECASE)
-    text = re.sub(rf"\b({IR}) (\w+[aeiô]r)-({CLITIC_WORDS})\b", lambda m: climb(m[1], "a " + m[2], m[3]), text,
+    text = re.sub(rf"\b({IR}) (\w+[aeiô]r)-({CLITIC_WORDS})\b", lambda m: _climb(m[1], "a " + m[2], m[3]), text,
                   flags=re.IGNORECASE)
     text = re.sub(rf"\b({IR}) (\w+[aeiô]r)\b", r"\1 a \2", text, flags=re.IGNORECASE)
-    text = re.sub(rf"(\w*)(\W*)\b({IR_PAST}) (\w+[aeiô]r)\b",
+    text = re.sub(rf"(?!(?<=\w)\w)(?!(?<=\W)\W)(\w*)(\W*)\b({IR_PAST}) (\w+[aeiô]r)\b",
                   lambda m: f"{m[1]}{m[2]}{m[3]} a {m[4]}" if not m[1] or m[1].lower() in IR_PAST_AFTER
                   or m[2].strip() else m[0], text, flags=re.IGNORECASE)
     # Convenção 2.7 prints ter que before an infinitive: a genti ten que tê fé.
@@ -448,14 +521,19 @@ def translate(text: str) -> str:
     text = re.sub(r"\b([Vv])inte e (um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove)\b",
                   lambda m: m[1] + "inte_e_" + m[2], text)
     # Convenção 1.6: ainda loses its first vowel, except at the end of a sentence.
-    text = re.sub(r"\b([Aa])inda\b(?!\s*(?:[.!?…]|$))", lambda m: ("I" if m.group(1) == "A" else "i") + "nda", text)
-    parts = re.split(r"(\w+(?:-\w+)*)", text)                      # separators at even indices, words at odd
+    return re.sub(r"\b([Aa])inda\b(?!\s*(?:[.!?…]|$))", lambda m: ("I" if m.group(1) == "A" else "i") + "nda", text)
+
+
+def _convert_words(text: str) -> str:
+    """Convert each word with the context of its neighbours, then elide me, te, se."""
+    parts = SPLIT_WORDS.split(text)                                  # separators at even indices, words at odd
     prev = None                          # index in parts of the previous word, when only spaces separate them
     prev_src = ""                        # that word in Portuguese, lowercased
+    before_prev = ""                     # the word before that one in Portuguese, when only spaces separate them
     for i in range(1, len(parts), 2):
         tok, low = parts[i], parts[i].lower()
         if parts[i - 1].strip():
-            prev, prev_src = None, ""
+            prev, prev_src, before_prev = None, "", ""
         before = parts[prev].lower() if prev is not None else ""
         next_src = parts[i + 2].lower() if i + 2 < len(parts) and parts[i + 1].strip() in ("", "{") else ""
         if parts[i - 1].endswith("{") and parts[i + 1].startswith("}"):
@@ -465,26 +543,33 @@ def translate(text: str) -> str:
             or any(c.isupper() for t in tok.split("-") if not t.isupper() for c in t[1:])
         if any(c.isdigit() for c in tok) or re.fullmatch(r"[IVXLCDM]+", tok) or (len(tok) > 1 and tok.isupper()) \
                 or "-" not in low and FOREIGN.search(low) or name_part:
-            prev, prev_src = i, low      # numbers, Roman numerals, acronyms, imported words, initials, O'Neill, McMaster
+            # numbers, Roman numerals, acronyms, imported words, initials, O'Neill, McMaster
+            before_prev, prev, prev_src = prev_src, i, low
             continue
         verb, *clitics = low.split("-")
         if clitics and all(c in CLITICS for c in clitics):
             if clitics[-1] in ("lo", "la", "los", "las"):
                 # Portuguese: entendêmo-lo, fazê-lo. The accent before -mo marks the stress for the clitic only.
-                verb = re.sub(r"[êô](?=mo$)", lambda m: strip_accents(m[0]), verb) + "s" if verb.endswith("mo") else verb + "r"
+                verb = re.sub(r"[êô](?=mo$)", lambda m: _strip_accents(m[0]), verb) + "s" if verb.endswith("mo") else verb + "r"
             clitics.sort(key=lambda c: c not in ("me", "te"))
             pronouns = " ".join(CLITICS[c] for c in clitics)
             if verb.endswith("r"):
                 res = word(verb) + "-" + pronouns.replace(" ", "-")    # Gramática IV 1.1: not before an infinitive
             else:
                 res = pronouns + " " + word(verb)                       # Gramática IV 1.1: elih u torrabon lá
-                if "te" in clitics and second_singular(verb, res):
+                if "te" in clitics and _second_singular(verb, res):
                     res += "h"                                          # Convenção 2.1: te lembrah
         elif low == "se":
             res = "se" if prev_src in PROCLISIS and next_src not in CONJUNCTION_NEXT else "si"
             if prev is not None and prev_src not in PROCLISIS and not QUESTION_VERBS.match(prev_src) and \
                     next_src not in CONJUNCTION_NEXT and not SUBJUNCTIVE.search(next_src):
                 res = "se"                                              # Convenção 1.1: i se paraba
+            elif i == 1 and not parts[0].strip() and AVAM_FROM_VOWEL.match(next_src) \
+                    and not "".join(parts[i + 3:]).strip(" .!?…"):
+                res = "se"      # Gramática III 1.1.2: s'usabon, the elision before a verb that starts with a vowel
+        elif low == "colher" and (before in COLHER_DETERMINERS or before == "a" and (
+                not before_prev or before_prev == "com")):
+            res = "colhé"                                               # Convenção 1.2: the noun, not the verb colhê
         elif low in TONIC_POSSESSIVE and before and (not next_src or next_src in CLOSED):
             res = TONIC_POSSESSIVE[low][:-1] if before.endswith("h") and low.endswith("s") else TONIC_POSSESSIVE[low]
         elif low == "quem" and prev is None and "?" in "".join(parts[i:]).split(".")[0]:
@@ -493,7 +578,7 @@ def translate(text: str) -> str:
             res = low[:-2] + "u" if low == "todos" else low[:-1]       # Convenção 2.1: todu uh otru
         elif low in AFTER_PLURAL and before.endswith("h"):
             res = AFTER_PLURAL[low]
-        elif (noun := singular(low)) in NOUNS:
+        elif (noun := _singular(low)) in NOUNS:
             res, gender = NOUNS[noun]                       # Convenção 2.1: the plural -h only on the determiner
             if before in ARTICLE_FLIP[gender]:
                 flipped = ARTICLE_FLIP[gender][before]
@@ -501,7 +586,7 @@ def translate(text: str) -> str:
         else:
             res = "-".join(t if len(t) > 1 and t.isupper() or FOREIGN.search(t.lower()) else word(t.lower())
                            for t in tok.split("-"))
-            if before in ("tú", "te") and second_singular(low, res):
+            if before in ("tú", "te") and _second_singular(low, res):
                 res += "h"                                                # Convenção 2.1: tú labah, ela laba
             if PSEUDO_REFLEXIVE.match(low) and before not in CLITIC_OUTPUT and (low != "foram" or next_src in MOTION):
                 pronoun = "me" if re.search(r"(?:ei|í|i)$", low) else "te" if low.endswith("ste") else "se"
@@ -511,14 +596,14 @@ def translate(text: str) -> str:
                            for t, r in zip(tok.split("-"), res.split("-"))) if tok.count("-") == res.count("-") \
                 else res[0].upper() + res[1:]
         parts[i] = res
-        prev, prev_src = i, low
+        before_prev, prev, prev_src = prev_src, i, low
     # Convenção 1.5: me, te, se lose their vowel before a vowel (m'apeteci, s'usabon).
     return re.sub(r"(?<![\w-])([MmTtSs])e ([aeiouáéíóúâêôãõAEIOUÁÉÍÓÚÂÊÔ])", r"\1'\2", "".join(parts))
 
 
 def main() -> None:
     for line in sys.stdin:
-        print(translate(line.strip()))
+        print(translate(line.rstrip("\r\n")))
 
 
 if __name__ == "__main__":

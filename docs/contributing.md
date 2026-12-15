@@ -1,4 +1,11 @@
 # Contributing a rule
+<!-- agent-hint
+covers: how to add or change a rule with its citation and its test
+source: rules/citations.tsv; tests/test_sentences.py; scripts/verify_citations.py
+generated: no
+verify: test -f rules/citations.tsv && test -f scripts/verify_citations.py
+see: index.md
+-->
 
 Every rule in `pt2barranquenho` cites a section of the *Convenção* or the *Gramática*. A rule that comes from Portuguese grammar instead says "Portuguese" in its comment and is listed in `rules/README.md`. Where the two books disagree, the Convenção wins, and `rules/README.md` records the form the code follows.
 
@@ -21,8 +28,11 @@ done
 
 ## When the books give no rule
 
-Some sentences need a choice the books do not make: *gosto de ti*, the vowel quality of a final *-or*, a foreign name spelled like a Portuguese word. Leave the Portuguese construction and record the limit in `README.md`. A guess that looks like a rule is harder to find and remove later than a documented limit.
+Some sentences need a choice the books do not make: *gosto de ti*, the vowel quality of a final *-or*, a foreign name spelled like a Portuguese word. Leave the Portuguese construction and record the limit in the [Limits page](limits.md). A guess that looks like a rule is harder to find and remove later than a documented limit.
 
 ## Words from the dictionary
 
 A noun goes into `LEXICON` only when the Gramática prints the Barranquenho word in place of the Portuguese one and the 2025 dictionary gives the same gloss. Used as a word list, the dictionary lowers the scores, because most entries sit beside a Portuguese cognate that speakers also use.
+
+---
+[← Limits](limits.md) · [Home](index.md)
