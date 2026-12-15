@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4a1](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.4a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.3a6...1.0.4a1)
+
+**Merged pull requests:**
+
+- fix: print colhé, s'usabon and the 2pl present forms the books print [\#73](https://github.com/TigreGotico/pt2barranquenho/pull/73) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.3a6](https://github.com/TigreGotico/pt2barranquenho/tree/1.0.3a6) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/pt2barranquenho/compare/1.0.3a5...1.0.3a6)
