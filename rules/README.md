@@ -1,6 +1,6 @@
 # Rule citations
 
-`citations.tsv` gives the source of each rule in `pt2barranquenho`. It has 103 rows: 57 cite the *Convenção Ortográfica do Barranquenho* and 46 cite the *Gramática Básica de Barranquenho*.
+`citations.tsv` gives the source of each rule in `pt2barranquenho`. It has 112 rows: 58 cite the *Convenção Ortográfica do Barranquenho* and 54 cite the *Gramática Básica de Barranquenho*.
 
 | Column | Content |
 | --- | --- |
@@ -15,7 +15,7 @@
 Three checks keep the ledger and the code together:
 
 - `scripts/verify_citations.py` checks that the quote and the example pair appear on a cited page.
-- `tests/test_citations.py` translates each of the 78 example pairs and expects the printed Barranquenho.
+- `tests/test_citations.py` translates each of the 79 example pairs and expects the printed Barranquenho.
 - The same test checks both directions between code and ledger. Every section the ledger names must appear in a code comment. Every "Convenção" or "Gramática" section a comment names must appear in the ledger.
 
 ```bash
@@ -35,6 +35,9 @@ Some rules come from Portuguese grammar, not from the books, and the code commen
 - `GOSTAR`, `LIKER` and `NOUN_BEFORE` decide when *gosto* is the verb and who likes. At the start of a clause, *gostava* and *gostaria* take the polite 1st person of pt-PT; after a noun, the 3rd person.
 - The *faz* + time rule needs an amount (*faz vinte anos*) that ends the phrase or opens a *que* clause, because *faz anos o João*, *faz bom tempo* and *faz duas horas de ginástica* are a birthday, the weather and a habit.
 - `_ongoing_perfect` rewrites only singular preterites next to *hoje* or *este ano*, up to a comma or a subordinate clause. It skips a clause dated with *ontem*, *há* + time or a year, a word after an article, and the *-arei*, *-erei*, *-irei* and *-orei* forms, which can be futures.
+- `COLHER_DETERMINERS` and the article rule of `_convert_words` tell the noun *colher* (*colhé*) from the verb (*colhê*): the spelling is the same, and pt-PT shows the noun by its determiner.
+- A text of *se* and one more word is a pronoun, because a conjunction needs a clause (*se usavam*, Gramática III 1.1.2).
+- The 2pl forms of the present indicative in `CLOSED` are the standard pt-PT *vós* forms of the seven verbs; the Gramática tables print the Barranquenho side only.
 - `OPEN_R` lists the words whose final stressed *e* or *o* is open in pt-PT (*mulhé*, *melhó*). The Portuguese spelling does not show the quality.
 
 The nouns in `LEXICON` come from the Gramática examples. The *Dicionário de Barranquenho* (2025) has an entry for each one with the same Portuguese gloss, and its corrected edition is the Hugging Face dataset `TigreGotico/dicionario_barranquenho`. Words that the dictionary glosses broadly (*barquinaçu*: queda, rombo, solavanco) are left out.
@@ -51,6 +54,7 @@ The ledger cites the Convenção where the two books differ, because the Conven�
 | se, conjunction | *si* (1.1) | *se* in *se nãu te tibera bindu* (III 1.2.5.3) | *si* |
 | tu cantas | *tú labah*: the 2nd person keeps *-h* (2.1) | *tú canta* (IV 1.5) | *-h* |
 | muita | *muita genti* (3.1) | *munta* (III 1.1.6, Tabela 9) | *munta*. Convenção 1.8.3 writes the reduced [ũ] as *un*. Gold rows b320 and b321 print *muita* and are not in `passing.txt`; `tests/test_limits.py::test_limit_muita_in_the_convencao_example` records b321. |
+| colher, noun | *colhé* (1.2) | *culhé* (II 1.1, the vowel list) | *colhé* |
 | hora | no example | *qualqué hora* (III 1.1.6) | *ora*, by the Convenção 2.1 *h* rule |
 | qual | *cual* (2.6) | *quà* (III 1.1.7, Tabela 10) | *cual* |
 | também | *tamén* (sound table) | *tambén* (III 1.1.2) | *tamén* |

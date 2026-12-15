@@ -1,5 +1,5 @@
 """The verb tables of Gramática III 1.2.5.4 (PDF pages g33 to g39), person by person. The 2sg is tested after tu, the
-context that marks it. Left out: the 2pl, which pt-PT replaces with vocês; estou and estive, where the Convenção and
+context that marks it. Left out: the 2pl, which pt-PT replaces with vocês (the present indicative is in test_sentences.py); estou and estive, where the Convenção and
 the Gramática text print tô and ehtubi; the 3pl present subjunctive, which the tables print as coman, partan but also
 as sejon, tenhon."""
 import pytest

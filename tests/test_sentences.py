@@ -14,6 +14,23 @@ CASES = {
     "Queria que eles se casassem": "Queria que elih se casassen",
     "Se ele se lembrar": "Si eli se lembrá",
     "e se parava": "i se paraba",
+    "se usavam": "s'usabon",                         # Gramática III 1.1.2 (g25): a conjunction needs a clause
+    "Se usavam bem": "Si usabon ben",
+    "se vier": "si biê",
+    # The noun colher is colhé (Convenção 1.2, c22; the Gramática g14 prints culhé), the verb colhê (gold b308).
+    "a colher": "a colhé",
+    "Pôs uma colher na mesa": "Pôh uma colhé na mesa",
+    "Come com a colher": "Comi con a colhé",
+    "começou a colher flores": "começô a colhê flori",
+    "vou colher flores": "bô a colhê flori",
+    # The 2pl of the present indicative, Gramática III 1.2.5.4 (g33 to g39).
+    "vós comeis": "bóh comeih",
+    "vós amais": "bóh amaih",
+    "vós partis": "bóh partíh",
+    "vós sois": "bóh soih",
+    "vós estais": "bóh ehtaih",
+    "vós haveis": "bóh abeih",
+    "vós tendes": "bóh tendih",
     # The preterite of ser is not a periphrasis with ir, and foram takes se only as a verb of motion.
     "O objetivo foi criar emprego": "U objetibu foi criá empregu",
     "Os resultados foram muito bons": "Uh resultadu foron muntu bon",

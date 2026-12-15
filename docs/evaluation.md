@@ -3,19 +3,19 @@
 covers: the gold sets, the scores and the commands that produce them
 source: benchmarks/results.json; scripts/evaluate.py; scripts/benchmark.py
 generated: no
-verify: python3 -c "import json; r=json.load(open('benchmarks/results.json')); assert r['books']['all']['rules_chrf2']==85.1323"
+verify: python3 -c "import json; r=json.load(open('benchmarks/results.json')); assert r['books']['all']['rules_chrf2']==85.2346"
 see: limits.md
 -->
 
 Four gold files test the translator. `gold/README.md` describes their columns and how each was built.
 
-![chrF2 from copying the Portuguese to the rules: books 40.3 to 85.1, convention_text 59.1 to 94.8, external_respelled 34.2 to 61.7, external 37.1 to 40.8.](img/chrf.png)
+![chrF2 from copying the Portuguese to the rules: books 40.3 to 85.2, convention_text 59.1 to 94.8, external_respelled 34.2 to 61.7, external 37.1 to 40.8.](img/chrf.png)
 
 `img/plot_chrf.py` makes this figure from `benchmarks/results.json`, which `scripts/benchmark.py --write` writes. `tests/test_results.py` scores the sets again and checks the file, the table and the figure text against it. `books` is a development set: the rules come from the same books.
 
 | Set | Rows | What it is | Copy the Portuguese: chrF2 | Rules: exact | Rules: chrF2 |
 | --- | ---: | --- | ---: | ---: | ---: |
-| `gold/books.tsv` | 321 | the examples of the two books, each checked on its page | 40.3 | 0.841 | 85.1 |
+| `gold/books.tsv` | 321 | the examples of the two books, each checked on its page | 40.3 | 0.844 | 85.2 |
 | `gold/convention_text.tsv` | 8 | the text the Convenção prints to show the norm applied | 59.1 | 0.250 | 94.8 |
 | `gold/external_respelled.tsv` | 34 | sentences from other sources, respelled into the 2025 norm | 34.2 | 0.118 | 61.7 |
 | `gold/external.tsv` | 36 | the 34 sentences of `external_respelled.tsv` and two more (`x006`, `x033`), in their published spelling | 37.1 | 0.000 | 40.8 |
