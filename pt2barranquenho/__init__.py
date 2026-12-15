@@ -137,11 +137,11 @@ OPEN_R = {"mulher", "talher", "melhor", "pior", "maior", "menor", "suor", "redor
 # Portuguese: the words that make colher a noun, because the verb is colhê and the noun is colhé (Convenção 1.2).
 # The article a is also a preposition and an object pronoun (para a colher, de a colher), so it counts only at the
 # start of a clause and after com.
+COLHER_DETERMINERS = {"uma", "esta", "essa", "aquela", "minha", "tua", "sua", "nossa", "vossa", "cada", "outra", "da",
+                      "na", "pela", "numa", "desta", "dessa", "daquela", "nesta", "nessa", "naquela", "duma"}
 # Portuguese: an imperfect in -ava or -avam that starts with a vowel is a verb, so a text of se and one such form is
 # the pronoun before the verb (se usavam, Gramática III 1.1.2).
 AVAM_FROM_VOWEL = re.compile(r"^[aeiouáéíóúâêô]\w+avam?$")
-COLHER_DETERMINERS = {"uma", "esta", "essa", "aquela", "minha", "tua", "sua", "nossa", "vossa", "cada", "outra", "da",
-                      "na", "pela", "numa", "desta", "dessa", "daquela", "nesta", "nessa", "naquela", "duma"}
 VINTE = {"um": "un", "uma": "uma", "dois": "doi", "duas": "dua", "três": "tré", "quatro": "cuatru", "cinco": "cincu",
          "seis": "sei", "sete": "seti", "oito": "oitu", "nove": "nobi"}
 CLOSED.update({f"vinte_e_{pt}": "binti" + barr for pt, barr in VINTE.items()})
