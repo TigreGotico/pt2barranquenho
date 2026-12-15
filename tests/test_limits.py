@@ -29,7 +29,39 @@ def test_limit_compound_perfect_without_time_span():
     assert "tenhu conhecidu" in translate("Aqui conheci muita gente")
 
 
-@pytest.mark.xfail(strict=True, reason="the Convenção 3.1 example writes muita where its rule 1.8.3 and the Gramática Tabela 9 write munta, #67")
+@pytest.mark.xfail(strict=True, reason="the final vowel of the noun colher, #67")
+def test_limit_vowel_quality_colher():
+    # Printed: Gramática (g14, gold b185) colher > culhé; Convenção «colhé (subst. port. 'colher')».
+    # The verb colher > colhê is gold b308, so the test uses the noun with an article.
+    assert translate("a colher") in {"a culhé", "a colhé"}
+
+
+@pytest.mark.xfail(strict=True, reason="a pronoun se at the start of a fragment gets si, #67")
+def test_limit_se_pronoun_in_a_fragment():
+    # gold/books.tsv b221, Gramática (g25): se usavam > s'usabon
+    assert translate("se usavam") == "s'usabon"
+
+
+@pytest.mark.xfail(strict=True, reason="the 2nd person singular without tú loses its -h, #67")
+def test_limit_second_person_without_pronoun():
+    # Convenção 2.1 (c30): tú comih, ela comi; the comê table of the Gramática prints comih for the 2nd person
+    assert translate("comes pão") == "comih pãu"
+
+
+@pytest.mark.xfail(strict=True, reason="the vós verb forms are not translated, #67")
+def test_limit_second_person_plural_vos():
+    # the comê table of the Gramática prints comeih for the present indicative, 2nd person plural
+    assert translate("vós comeis") == "bóh comeih"
+
+
+@pytest.mark.xfail(strict=True, reason="foi + infinitive after a noun is not read as ir, #67")
+def test_limit_foi_plus_infinitive_after_a_noun():
+    # Gramática 1.3: "a estrutura inclui sempre a preposição a: foi a bê uh pai" (gold b274 eli foi a jugá).
+    # The sentence with a noun subject is built by that rule; no book prints it.
+    assert translate("A Maria foi comprar pão") == "A Maria foi a comprá pãu"
+
+
+@pytest.mark.xfail(strict=True, reason="Convenção 1.8.3 and Gramática Tabela 9 give munta, so the gold sentence keeps a book variant")
 def test_limit_muita_in_the_convencao_example():
     # gold/books.tsv b321, Convenção 3.1 (c34): Morria muita gente > Se morria muita genti
     # The rule keeps munta: Convenção 1.8.3 "reduzido a [ũ], grafa-se com <-un>" and Gramática III 1.1.6, Tabela 9 (muntu, munta, muntuh, muntah).
