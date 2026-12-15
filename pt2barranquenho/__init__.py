@@ -76,6 +76,10 @@ CLOSED = {
     "estivesses": "ehtibessih", "houvesses": "obessih", "tiveras": "tiberah", "estiveras": "ehtiberah",
     "houveras": "oberah", "fores": "forih", "tiveres": "tiberih", "estiveres": "ehtiberih", "houveres": "oberih",
     "serias": "seriah", "terias": "teriah", "estarias": "ehtariah", "haverias": "aberiah",
+    # The 2pl of the present indicative in the same tables, Gramática III 1.2.5.4. pt-PT forms are the standard
+    # vós forms of amar, comer, partir, ser, estar, haver and ter.
+    "amais": "amaih", "comeis": "comeih", "partis": "partíh", "sois": "soih", "estais": "ehtaih", "haveis": "abeih",
+    "tendes": "tendih",
 }
 # Object pronouns before the verb, Gramática IV 1.1, in their Gramática III 1.1.2 forms.
 CLITICS = {"me": "me", "te": "te", "se": "se", "lhe": "le", "lhes": "leh", "nos": "nuh", "vos": "buh", "o": "u",
@@ -130,6 +134,14 @@ KEEP_L = {"mal", "tal", "qual"}
 # Words whose stressed final e or o before -r is open in pt-PT. The spelling marks the quality: colhé (the noun) beside
 # colhê (the verb), Convenção 1.2; aquela mulhé, Gramática III 1.1.4. A final -er or -or is closed elsewhere.
 OPEN_R = {"mulher", "talher", "melhor", "pior", "maior", "menor", "suor", "redor"}
+# Portuguese: the words that make colher a noun, because the verb is colhê and the noun is colhé (Convenção 1.2).
+# The article a is also a preposition and an object pronoun (para a colher, de a colher), so it counts only at the
+# start of a clause and after com.
+COLHER_DETERMINERS = {"uma", "esta", "essa", "aquela", "minha", "tua", "sua", "nossa", "vossa", "cada", "outra", "da",
+                      "na", "pela", "numa", "desta", "dessa", "daquela", "nesta", "nessa", "naquela", "duma"}
+# Portuguese: an imperfect in -ava or -avam that starts with a vowel is a verb, so a text of se and one such form is
+# the pronoun before the verb (se usavam, Gramática III 1.1.2).
+AVAM_FROM_VOWEL = re.compile(r"^[aeiouáéíóúâêô]\w+avam?$")
 VINTE = {"um": "un", "uma": "uma", "dois": "doi", "duas": "dua", "três": "tré", "quatro": "cuatru", "cinco": "cincu",
          "seis": "sei", "sete": "seti", "oito": "oitu", "nove": "nobi"}
 CLOSED.update({f"vinte_e_{pt}": "binti" + barr for pt, barr in VINTE.items()})
@@ -517,10 +529,11 @@ def _convert_words(text: str) -> str:
     parts = SPLIT_WORDS.split(text)                                  # separators at even indices, words at odd
     prev = None                          # index in parts of the previous word, when only spaces separate them
     prev_src = ""                        # that word in Portuguese, lowercased
+    before_prev = ""                     # the word before that one in Portuguese, when only spaces separate them
     for i in range(1, len(parts), 2):
         tok, low = parts[i], parts[i].lower()
         if parts[i - 1].strip():
-            prev, prev_src = None, ""
+            prev, prev_src, before_prev = None, "", ""
         before = parts[prev].lower() if prev is not None else ""
         next_src = parts[i + 2].lower() if i + 2 < len(parts) and parts[i + 1].strip() in ("", "{") else ""
         if parts[i - 1].endswith("{") and parts[i + 1].startswith("}"):
@@ -530,7 +543,8 @@ def _convert_words(text: str) -> str:
             or any(c.isupper() for t in tok.split("-") if not t.isupper() for c in t[1:])
         if any(c.isdigit() for c in tok) or re.fullmatch(r"[IVXLCDM]+", tok) or (len(tok) > 1 and tok.isupper()) \
                 or "-" not in low and FOREIGN.search(low) or name_part:
-            prev, prev_src = i, low      # numbers, Roman numerals, acronyms, imported words, initials, O'Neill, McMaster
+            # numbers, Roman numerals, acronyms, imported words, initials, O'Neill, McMaster
+            before_prev, prev, prev_src = prev_src, i, low
             continue
         verb, *clitics = low.split("-")
         if clitics and all(c in CLITICS for c in clitics):
@@ -550,6 +564,12 @@ def _convert_words(text: str) -> str:
             if prev is not None and prev_src not in PROCLISIS and not QUESTION_VERBS.match(prev_src) and \
                     next_src not in CONJUNCTION_NEXT and not SUBJUNCTIVE.search(next_src):
                 res = "se"                                              # Convenção 1.1: i se paraba
+            elif i == 1 and not parts[0].strip() and AVAM_FROM_VOWEL.match(next_src) \
+                    and not "".join(parts[i + 3:]).strip(" .!?…"):
+                res = "se"      # Gramática III 1.1.2: s'usabon, the elision before a verb that starts with a vowel
+        elif low == "colher" and (before in COLHER_DETERMINERS or before == "a" and (
+                not before_prev or before_prev == "com")):
+            res = "colhé"                                               # Convenção 1.2: the noun, not the verb colhê
         elif low in TONIC_POSSESSIVE and before and (not next_src or next_src in CLOSED):
             res = TONIC_POSSESSIVE[low][:-1] if before.endswith("h") and low.endswith("s") else TONIC_POSSESSIVE[low]
         elif low == "quem" and prev is None and "?" in "".join(parts[i:]).split(".")[0]:
@@ -576,7 +596,7 @@ def _convert_words(text: str) -> str:
                            for t, r in zip(tok.split("-"), res.split("-"))) if tok.count("-") == res.count("-") \
                 else res[0].upper() + res[1:]
         parts[i] = res
-        prev, prev_src = i, low
+        before_prev, prev, prev_src = prev_src, i, low
     # Convenção 1.5: me, te, se lose their vowel before a vowel (m'apeteci, s'usabon).
     return re.sub(r"(?<![\w-])([MmTtSs])e ([aeiouáéíóúâêôãõAEIOUÁÉÍÓÚÂÊÔ])", r"\1'\2", "".join(parts))
 
