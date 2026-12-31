@@ -46,7 +46,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 
 ## Tests
 
-`tests/` holds 14 files:
+`tests/` holds 15 files:
 
 | File | What it checks |
 | --- | --- |
@@ -63,6 +63,7 @@ python scripts/verify_gold.py gold/books.tsv convencao=<Convenção PDF> gramati
 | `test_native_sheet.py` | the filter that selects the sentences of `gold/native_todo.tsv`, and that the sheet holds the current output of the rules and no answer |
 | `test_limits.py` | each known limit of `docs/limits.md` that has a printed correct form; each stays an expected failure until the rules handle it |
 | `test_linear_time.py` | a text of 20000 short tokens translates in under one second |
+| `test_release_workflow.py` | no translation rule: the GitHub workflow that publishes an alpha after a merge starts on `pull_request_target`, which also works for a pull request from a fork |
 | `test_docs.py` | the file table on this page lists every file of `tests/`, and the count in the sentence above it is the number of those files |
 
 ```bash
